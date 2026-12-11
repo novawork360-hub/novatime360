@@ -1,6 +1,6 @@
-# NovaTime360 v0.1
+# NovaTime360 v0.3
 
-English, dependency-free static website: 11 calculators, home, About, Privacy, Terms, and a 404 page. No accounts, paid APIs, backend, analytics or live ads.
+English, dependency-free static website: 11 calculators, home, About, Privacy, Terms, and a 404 page. No accounts, paid APIs, backend or live ads. Cloudflare Web Analytics is installed.
 
 ## 本地预览
 解压 ZIP，双击 `index.html`，即可打开首页并使用工具。所有功能在浏览器内运行。每个工具为独立页面。
@@ -23,8 +23,8 @@ python build.py
 - 工资仅为用户输入参数推导的税前估算；没有内置任何地区的法律或税务规则。
 - 跨午夜计算使用钟面时间，不处理夏令时。每日工时相同开始结束时间代表零小时；夜班可明确选择次日。
 - 工作日支持自定义周末及用户输入的假日；不会自动查询公共假期。
-- 当前输入不自动保存。Time Card 和 Timesheet 支持 CSV 下载及浏览器打印/另存 PDF。
-- 隐私声明对应当前无广告、无统计版本。正式上线前确认运营联系邮箱、网址与隐私信息；添加统计或广告前更新隐私与同意配置。
+- 输入默认不保存；用户可主动开启本地草稿保存，或保存最多20条计算结果（每工具）。Time Card 和 Timesheet 支持 CSV 下载及浏览器打印/另存 PDF。
+- 隐私声明对应当前无广告、有 Cloudflare Web Analytics 版本。正式上线前确认运营联系邮箱、网址与隐私信息；添加统计或广告前更新隐私与同意配置。
 
 ## 已进行的测试
 Chromium 中直接加载实际 HTML/CSS/JS 内容测试了 11 个工具的默认结果、跨午夜、24 小时夜班、无效休息时间、双周及每日双班、重叠班次、CSV 下载、增减任务、闰年、日期偏移、假日、反向换算、时长减法及 390px 移动宽度溢出检查。通过 JS 语法检查。测试环境禁止本地 URL 导航，因此尚未验证真实网络部署及浏览器页面跳转；正式部署后仍需进行端到端检查。打印界面未做完整 PDF 版面测试。
