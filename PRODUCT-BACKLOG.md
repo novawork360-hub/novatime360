@@ -50,3 +50,7 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Future: keep Expense Tracker separate with quick name + amount entry, optional categories/date, undo; recurring commitments separate from one-time expenses. Monthly budgets and actual transactions must not double count. Fixed costs reduce accrual rate; actual one-time transactions reduce cumulative balance once.
 - Future: Net Income Clock (estimated surplus, not bank balance), purchase goals (income equivalents not savings), My Workspace summaries; optional account/cloud sync only after local model and privacy/security are proven. No forced login.
 - Design principle: independent tools, explicit local data transfers, minimal UI. No multi-shift scheduler or expense ledger in V1.3.
+
+## V1.3.1
+- Formal domain, founder/About identity and cutover checklist prepared. Domain activation, search properties, analytics, ads eligibility, and reverse NovaWork link require owner verification.
+- Preserve local-first architecture; do not add an account or cloud storage in this release.

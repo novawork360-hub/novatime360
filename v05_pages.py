@@ -24,7 +24,7 @@ def apply(root=ROOT):
   return f'<a class="tool-card" href="{prefix}{slug}/index.html"><span class="category">{cat}</span><h3>{title} <span aria-hidden="true">↗</span></h3><p>{desc}</p></a>'
  old=read('live-pay-calculator/index.html')
  base_url=re.search(r'rel="canonical" href="([^\"]+)/live-pay-calculator/"',old)
- base_url=base_url.group(1) if base_url else 'https://novatime360.pages.dev'
+ base_url=base_url.group(1) if base_url else 'https://novatime360.com'
  # create pages from existing template; preserve navigation, analytics and ad layout.
  def page(slug,title,desc,body,guide,related,script):
   h=old.split('<section class="calculator"',1)[0]

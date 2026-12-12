@@ -5,7 +5,7 @@
 ## Deploy to the existing repository
 
 1. Extract the incremental V1.2 ZIP. Upload its files and folders into the root of `novawork360-hub/novatime360`, replacing matching paths only. Keep existing files, including verification HTML/XML, IndexNow, `ads.txt`, robots and sitemap. Commit as `V1.2 Share Experience`.
-2. Cloudflare Pages builds from the repository root (`.`) with no build command or framework. Check deployment status and open https://novatime360.pages.dev/ with a hard refresh.
+2. Cloudflare Pages builds from the repository root (`.`) with no build command or framework. Check deployment status and open https://novatime360.com/ with a hard refresh.
 3. **Do not run the historical generators (`planner_pages.py`, `v05_pages.py`, `v06_pages.py`).** The website is now maintained as static HTML and assets. `build.py` deliberately exits rather than regenerate outdated pages. Use a local HTTP server for development, not `file://`; service workers require a secure context or localhost.
 4. Confirm Google Search Console, Bing and Cloudflare Analytics separately. AdSense account/website approval, consent setup and ad activation are not included. Check the deployed verification files and ads.txt before proceeding.
 
@@ -42,3 +42,6 @@ Short Share buttons with curved arrow; Custom background and explicit Choose pho
 
 ### V1.3 Connected Time Experience
 One scheduled shift with fixed or hourly pay, optional timed unpaid break, explicit save and timestamp recovery using existing Remember settings. Overnight shifts supported; ambiguous/nonexistent DST times rejected. Mobile Focus mode uses a page overlay, desktop native fullscreen where available. Optional Time Cost panel transfers a purchase and rate reference to Time Price via one-time sessionStorage; calendar-income hours are not working hours. No cloud account or new core tool.
+
+## V1.3.1 — Official Domain & Brand Identity
+Deploy this patch only after https://novatime360.com/ is attached to the existing Pages project and HTTPS works. See DOMAIN-MIGRATION.md for the ordered cutover and private local-data backup/restore. All 28 tools and 12 share entries are unchanged except public domain branding. Keep existing Google/Bing/IndexNow verification files and ads.txt. The legacy iCalendar UID namespace in work-v5.js remains unchanged for event identity compatibility. No redirect is activated by this patch.
