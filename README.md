@@ -58,3 +58,6 @@ Adds four browser-only tools (Time Zone Converter, Meeting Planner, Deadline Con
 Meeting search uses 30-minute candidate starts, same-day working windows and optional weekdays. Time-zone calculations use browser IANA data; nonexistent local times are rejected and repeated times may be selected explicitly. World Clock uses the device clock and stores the city list locally. Holiday data is still entered manually. No native widgets or server-side clock verification are included.
 
 Deployment: upload the V0.7 patch at repository root, preserving verification files and existing assets. Do not rerun older page-generation scripts over the updated HTML; they were not updated to regenerate the V0.7 markup. After deployment verify the new pages and service worker update, real installation/offline use and the physical device shutdown/restart checklist.
+
+### V0.7.1 — Global Experience
+Shared locale pickers, local Preferences and five bottom-aligned brand signatures. Currency labels do not convert amounts. Locale data is a bundled pytz/CLDR snapshot; browser time-zone rules apply.

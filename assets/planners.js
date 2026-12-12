@@ -5,14 +5,14 @@
  const fmt=n=>n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  const time=s=>{s=Math.max(0,Math.floor(s));return [Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');};
  const currency=()=> $('currency').value;
- const cash=n=>currency()+' '+fmt(n);
+ const cash=n=>NovaPreferences.money(n,currency());
  const msg=s=>{$('planner-status').textContent=s;};
  const bind=(id,fn)=>$(id).addEventListener('click',fn);
  const output=(label,value,rows)=>{let r=$('planner-result');r.classList.remove('error');r.replaceChildren();let small=document.createElement('small');small.textContent=label;let big=document.createElement('div');big.className='main-number';big.textContent=value;r.append(small,big);let grid=document.createElement('div');grid.className='result-grid';for(let [k,v] of rows){let d=document.createElement('div'),a=document.createElement('small'),b=document.createElement('strong');a.textContent=k;b.textContent=v;d.append(a,b);grid.append(d);}r.append(grid);};
  const err=e=>{let r=$('planner-result');r.classList.add('error');r.textContent=e.message;};
  async function copy(s){try{await navigator.clipboard.writeText(s);msg('Copied.');}catch{msg('Clipboard unavailable. Select and copy the result manually.');}}
  if(root.dataset.planner!=='live-pay-calculator'){
-  let current='';
+  let current='';if($('currency'))$('currency').value=NovaPreferences.get().currency;
   function calc(){try{let rows,label,value;if(root.dataset.planner==='clock-out-calculator'){
    let s=$('clock-in').value;if(!/^\d\d:\d\d$/.test(s))throw Error('Enter a clock-in time.');let [h,m]=s.split(':').map(Number),paid=num('paid-hours',0,24)*60+num('paid-minutes',0,59),br=num('break-minutes',0,1440),all=paid+br;if(all>1440)throw Error('Paid time plus breaks must be at most 24 hours.');let end=h*60+m+all,day=Math.floor(end/1440),t=end%1440;label='Your clock-out time';value=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')+(day?' (next day)':'');rows=[['Paid working time',time(paid*60)],['Unpaid breaks',br+' min'],['Total shift length',time(all*60)]];
   }else{let salary=num('monthly-pay'),days=num('work-days',1,31),hours=num('paid-hours',0.01,24),extra=num('extra-hours',0,24),cost=num('cost');if(hours+extra>24)throw Error('Total daily time must be at most 24 hours.');let paid=days*hours,total=days*(hours+extra);label='Effective hourly return';value=cash((salary-cost)/total);rows=[['Nominal hourly pay',cash(salary/paid)],['Pay minus work costs',cash(salary-cost)],['Total hours committed',fmt(total)],['Additional unpaid hours',fmt(days*extra)]];}

@@ -3,7 +3,7 @@
 (function(g){
 const DAY=86400000, HOUR=3600000, formats=new Map(), boundaries=new Map();
 const zoneOk=z=>{try{new Intl.DateTimeFormat('en',{timeZone:z});return typeof z==='string'&&!!z}catch{return false}};
-const localZone=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+const localZone=()=>g.NovaPreferences?.zone()||Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
 function parts(t,z){if(!formats.has(z))formats.set(z,new Intl.DateTimeFormat('en-CA',{timeZone:z,year:'numeric',month:'2-digit',day:'2-digit'}));let p=Object.fromEntries(formats.get(z).formatToParts(t).map(x=>[x.type,x.value]));return [+p.year,+p.month,+p.day];}
 const ordinal=p=>Date.UTC(p[0],p[1]-1,p[2]);
 const dateParts=t=>{let d=new Date(t);return [d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate()]};
