@@ -40,3 +40,7 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Scroll-first searchable currency and zone selectors; one-click share size/background controls; preserve keyboard focus indicators and income history zone locks.
 - Income Clock monthly recurring source draft and applied total, explicit effective date, discard edits, live card above source management. Future: separate one-off income ledger with historical/backup/workspace compatibility (not recurring allocation), explicit categories and actual vs estimated payments.
 - Verify original 2026-12-14 physical shutdown and clock checklist; all V0.9–V1.2 production tests still pending. No new tools or account system in this release.
+
+## V1.2.1
+- Simplify Share rather than add controls. Fixed full photo, 60% shade, white text, two-decimal share money; adaptive measured spacing. Keep existing 12 share tools. Do not restore removed controls without a clear user need.
+- Real-device share and previous acceptance checks remain pending.

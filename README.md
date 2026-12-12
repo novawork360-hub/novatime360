@@ -35,3 +35,7 @@ Short Share buttons with curved arrow; Custom background and explicit Choose pho
 - Shared time-zone/currency pickers open without focusing the search box; the two share dropdowns use single-click menus. Keyboard focus indicators remain. Fixed historical time zones and currencies remain locked.
 - Income Clock shows the running estimated result above the monthly-source editor. Editable recurring income is a draft until Apply changes; Now preserves history, initial estimate is an explicit confirmed recalculation. New monthly baseline is zero; old records are unchanged. A one-off payment ledger is not part of this release. Same local storage schema and timestamp math; rate-history audit does not establish the correctness of previously entered amounts.
 - Real iOS touch, native sharing and actual shutdown/PWA acceptance remain pending. See V1.2-ACCEPTANCE.md.
+
+## V1.2.1 — Share Simplification Patch
+- 12 share tools, same styles and fixed brand. Removed precision, photo layout, text color, overlay, fit, blur and position controls; custom photos center-crop to fill the card with fixed 60% black overlay and white text. Only Choose/Change/Remove photo remain. Customize content starts collapsed unless no result is selected. Income Clock money uses two decimals; nonzero values rounding to zero display a less-than-one-cent threshold. No change to calculator precision or storage.
+- Canvas layout uses measured text bounds and explicit vertical gaps, including single results, goals, captions, and brand. Both PNG sizes retained. PWA cache version bumped.

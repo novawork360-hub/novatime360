@@ -65,3 +65,6 @@ label:has(> #income-theme){display:none!important}.nova-picker-trigger:focus-vis
 
 /* Consistent monthly income source rows. */
 #income-sources .source-row{align-items:end;padding:10px 0;border-bottom:1px solid var(--border)}#income-sources .source-row label{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:650}#income-sources .source-row button{margin:0;align-self:end}#income-sources .source-row input{margin:0}#income-sources .source-row input:focus-visible{outline-color:var(--accent)!important} @media(max-width:640px){#income-sources .source-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}#income-sources .source-name{grid-column:1/-1}#income-sources .source-amount{grid-column:1}#income-sources .source-row button{grid-column:2;justify-self:stretch;min-height:46px}.income-source-overview strong{font-size:15px}}
+
+/* V1.2.1: simpler share editor. */
+.share-v12 #share-content-fields{max-height:none;overflow:visible}.share-v12 .share-content-settings{margin:8px 0;padding:12px}.share-v12 .share-content-settings summary{padding:3px 0}.share-v12 .share-appearance{margin:8px 0}.share-v12 .share-editor-controls>.hint{font-size:12px}.share-v12 #share-caption{min-height:52px}.share-v12 .share-main-options .field{min-width:0}
