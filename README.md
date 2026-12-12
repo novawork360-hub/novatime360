@@ -1,10 +1,10 @@
-# NovaTime360 V1.0 — Professional Release
+# NovaTime360 V1.2 — Share Experience
 
 28 free browser-based time, work, income and life-decision tools, plus My Workspace (a private, non-indexed dashboard). Static HTML/CSS/JavaScript hosted on Cloudflare Pages. No required account, backend, paid API or enabled ad script. Cloudflare Web Analytics is included. Currency codes label amounts; they do not perform FX conversion. All amounts are estimates, not actual pay deposits or statutory advice.
 
 ## Deploy to the existing repository
 
-1. Extract the incremental V1.0 ZIP. Upload its files and folders into the root of `novawork360-hub/novatime360`, replacing matching paths only. Keep existing files, including verification HTML/XML, IndexNow, `ads.txt`, robots and sitemap. Commit as `V1.0 Professional Release`.
+1. Extract the incremental V1.2 ZIP. Upload its files and folders into the root of `novawork360-hub/novatime360`, replacing matching paths only. Keep existing files, including verification HTML/XML, IndexNow, `ads.txt`, robots and sitemap. Commit as `V1.2 Share Experience`.
 2. Cloudflare Pages builds from the repository root (`.`) with no build command or framework. Check deployment status and open https://novatime360.pages.dev/ with a hard refresh.
 3. **Do not run the historical generators (`planner_pages.py`, `v05_pages.py`, `v06_pages.py`).** The website is now maintained as static HTML and assets. `build.py` deliberately exits rather than regenerate outdated pages. Use a local HTTP server for development, not `file://`; service workers require a secure context or localhost.
 4. Confirm Google Search Console, Bing and Cloudflare Analytics separately. AdSense account/website approval, consent setup and ad activation are not included. Check the deployed verification files and ads.txt before proceeding.
@@ -29,3 +29,9 @@ Search-first homepage with six featured tools, local favorites/recent shown only
 
 ## V1.1.1 — Share & Mobile Polish
 Short Share buttons with curved arrow; Custom background and explicit Choose photo. Mobile header controls, single-column long fields, consistent controls and Income Clock advanced options. Dedicated opaque Apple touch/PWA icons, original website logo unchanged. Existing storage keys and calculator scripts unchanged. Actual iOS icon rendering and real-device offline/reboot tests remain pending.
+
+## V1.2 — Share Experience
+- Keeps 28 tools; 12 now support locally generated branded shares. Minimal, Time Value, Goal Progress and Personal Achievement are available where the underlying data supports them; calendar (first visible month) and comparison layouts serve specialized tools. The original full-photo dark-overlay layout remains default; Photo feature and Photo card are optional. Custom background, size, caption, content selection, precision for Income Clock, preset layout preference and date controls are independent. The brand and URL are fixed. Privacy mode on the live page is retained: financial fields begin unselected when that mode is on, with explicit per-field opt-in. No income, captions, image or selected data are saved by the share editor. Native sharing is capability-dependent.
+- Shared time-zone/currency pickers open without focusing the search box; the two share dropdowns use single-click menus. Keyboard focus indicators remain. Fixed historical time zones and currencies remain locked.
+- Income Clock shows the running estimated result above the monthly-source editor. Editable recurring income is a draft until Apply changes; Now preserves history, initial estimate is an explicit confirmed recalculation. New monthly baseline is zero; old records are unchanged. A one-off payment ledger is not part of this release. Same local storage schema and timestamp math; rate-history audit does not establish the correctness of previously entered amounts.
+- Real iOS touch, native sharing and actual shutdown/PWA acceptance remain pending. See V1.2-ACCEPTANCE.md.

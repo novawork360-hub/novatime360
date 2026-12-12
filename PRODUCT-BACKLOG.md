@@ -34,3 +34,9 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Share & mobile polish: shorter Share label, Custom background, compact mobile navigation and dedicated installation icons.
 - V1.2 candidate: extend branded Share to more tools using per-tool result snapshots, explicit privacy checks and existing local-only photo editor. Prioritize effective hourly rate, job offer comparison, rotating shift calendar; no new calculator required.
 - Pending actual device home-screen icon, mobile Safari, and all prior online acceptance checks.
+
+## V1.2
+- Share Experience: 12 existing tools, four core styles plus comparison/calendar where suitable, keep original full-photo dark-overlay design, selected content replaces dots-only sharing, optional caption, local-only layout preferences, original brand/address fixed.
+- Scroll-first searchable currency and zone selectors; one-click share size/background controls; preserve keyboard focus indicators and income history zone locks.
+- Income Clock monthly recurring source draft and applied total, explicit effective date, discard edits, live card above source management. Future: separate one-off income ledger with historical/backup/workspace compatibility (not recurring allocation), explicit categories and actual vs estimated payments.
+- Verify original 2026-12-14 physical shutdown and clock checklist; all V0.9–V1.2 production tests still pending. No new tools or account system in this release.
