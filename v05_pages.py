@@ -21,7 +21,7 @@ def apply(root=ROOT):
  zones='<datalist id="zones">'+''.join(f'<option value="{z}">' for z in ['Asia/Kuala_Lumpur','Asia/Singapore','Asia/Tokyo','Asia/Kolkata','Europe/London','Europe/Paris','America/New_York','America/Los_Angeles','Australia/Sydney','UTC'])+'</datalist>'
  tools=[('rotating-shift-calendar','Rotating Shift Calendar','Generate a 12-month rotating shift roster, compare days off and export a calendar.','Work &amp; pay'),('time-clock-tracker','Time Clock Tracker','Clock in, pause for unpaid breaks, clock out and export locally saved shift records.','Work &amp; pay'),('pto-calculator','PTO Calculator','Estimate future paid time off balances from your employer’s accrual rules.','Work &amp; pay')]
  def card(slug,title,desc,cat='Work &amp; pay',prefix=''):
-  return f'<a class="tool-card" href="{prefix}{slug}/index.html"><span class="category">{cat}</span><h3>{title} <span aria-hidden="true">↗</span></h3><p>{desc}</p></a>'
+  return f'<a class="tool-card" href="{prefix}{slug}/index.html"><span class="category">{cat}</span><h3>{title}</h3><p>{desc}</p></a>'
  old=read('live-pay-calculator/index.html')
  base_url=re.search(r'rel="canonical" href="([^\"]+)/live-pay-calculator/"',old)
  base_url=base_url.group(1) if base_url else 'https://novatime360.com'

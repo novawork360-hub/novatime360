@@ -48,3 +48,6 @@ Deploy this patch only after https://novatime360.com/ is attached to the existin
 
 ## V1.3.2 — Brand Alignment
 Static light/dark responsive footer on all existing site pages, category links, public changelog, contact anchors for suggestions and issues, and removal of the About contact arrow. Keeps 28 calculators, 12 share-enabled tools, existing storage and domain configuration. Changelog is a support page, not a calculator. Upload incremental ZIP to existing main branch; no generator run.
+
+## V1.3.3 — Visual Cleanup
+Removed decorative navigation arrows and the founder portrait caption. Functional navigation controls and Share icon remain. No calculator, storage schema, domain or logo changes.

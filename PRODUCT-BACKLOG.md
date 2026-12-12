@@ -58,3 +58,8 @@ When discussing any new release, review this backlog and add newly proposed tool
 ## V1.3.2 — Brand Alignment
 - Shared Nova visual standard: original logos/colors, bare principle glyphs with no colored icon background, white/surface footer with brand and Products/About/Resources columns, plain Contact button, ecosystem links. NovaWork360 change is a separate release; verify its actual domain before changing cross-links.
 - Preserve founder portrait and philosophy, user data and calculators. Keep actual device and domain acceptance checks outstanding until verified.
+
+### V1.3.3 visual standard
+- No decorative arrows in links, buttons, tool cards or ecosystem entry points; preserve meaningful interaction controls (select, expand, calendar, ordering and Share).
+- Founder portrait has no visible caption; keep the original photo, centered square layout, biography and philosophy.
+- Real-device launch acceptance remains pending; no new features in this patch.
