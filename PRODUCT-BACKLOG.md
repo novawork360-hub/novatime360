@@ -18,3 +18,9 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Read-only My Workspace and explicit effective-rate transfer.
 - Meeting cost and time savings calculators.
 - Pending: real-device shutdown/PWA tests (Dec 14), broader verified holiday coverage, multi-item purchase comparisons, richer benefits, cross-brand links, localization, native widgets.
+
+## V1.0 Professional Release
+- No new calculators; retain 28 tools. Fixed website address on share cards (no toggle), adaptive positioning, multi-purchase comparison and combined share results, custom annual benefit items, local drafts, Workspace card ordering/hiding, selective local backup/restore, local-time manual shift editing and compatible tracker-to-Time-Card import.
+- Approved Discover the Nova ecosystem home card; NovaWork360 side requires separate update and exact deployed logo verification.
+- NSW and NZ observed holiday snapshots added for 2026–2027. Other regions and direct roster/meeting holiday integration remain pending; retain user overrides.
+- Still pending: V0.9 and V1.0 production acceptance; physical shutdown/PWA checklist (Dec 14); more detailed calculator edge-case and accessibility tests; actual Search Console, Bing, Cloudflare and AdSense review. No new tools until user feedback and search data support them.
