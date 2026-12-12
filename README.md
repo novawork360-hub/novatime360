@@ -61,3 +61,10 @@ Deployment: upload the V0.7 patch at repository root, preserving verification fi
 
 ### V0.7.1 — Global Experience
 Shared locale pickers, local Preferences and five bottom-aligned brand signatures. Currency labels do not convert amounts. Locale data is a bundled pytz/CLDR snapshot; browser time-zone rules apply.
+
+
+## V0.7.2 – UI Refinement
+- Removed duplicate header navigation; footer keeps All tools, About, Privacy, Terms and Contact.
+- Added original logo to footer brand.
+- Kept Nova Purple and Dark only in header and Preferences. Existing Light migrates to Nova Purple; System resolves once to Dark or Nova Purple.
+- Updated Income Clock service-worker cache version. Calculator logic, URLs and saved financial data formats unchanged.

@@ -21,3 +21,8 @@
 @media print{.nova-settings-trigger,.nova-picker-panel{display:none!important}.result-signature{break-inside:avoid}}
 /* The header theme is authoritative; preserve internal select for legacy appearance handlers. */
 label:has(> #income-theme){display:none!important}.nova-picker-trigger:focus-visible,.nova-picker-search:focus-visible{outline-color:var(--accent)!important}.nova-picker-option small:empty{display:none}
+
+/* V0.7.2 – simplified navigation and two website themes */
+.top-inner .theme-picker{margin-left:auto}.top-inner .brand{margin-right:auto}.top-inner .nova-settings-trigger{flex:none;white-space:nowrap}.footer-brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);font-size:16px;letter-spacing:-.35px;line-height:1.25}.footer-brand img{width:26px;height:26px;object-fit:contain;border-radius:6px;flex:none}.footer-brand:hover{text-decoration:none}footer nav{gap:16px;row-gap:8px}footer small{border-top:1px solid var(--border);padding-top:12px;color:var(--muted)}footer{column-gap:24px;row-gap:16px}footer p{margin:5px 0 0}
+@media(max-width:640px){.top-inner{justify-content:flex-start;align-items:center;column-gap:8px;row-gap:8px}.top-inner .brand{font-size:21px}.top-inner .theme-picker{margin-left:auto}.top-inner .theme-picker select{max-width:125px}.top-inner .nova-settings-trigger{margin-left:auto}footer{align-items:flex-start}footer nav{gap:12px;row-gap:8px}}
+@media(max-width:450px){.top-inner .brand{flex-basis:100%;margin-right:0}.top-inner .theme-picker{margin-left:0}.top-inner .nova-settings-trigger{margin-left:auto}}
