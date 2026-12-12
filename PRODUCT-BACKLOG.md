@@ -29,3 +29,8 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Search-first homepage and customizable local photo share backgrounds for the existing six share tools. No account or additional tool.
 - Optional sign-in / cross-device sync: reconsider only when demand and privacy/security requirements justify it.
 - Outstanding: physical device/PWA tests, broader holiday coverage, reverse NovaWork360 ecosystem link, real analytics/AdSense review.
+
+## V1.1.1
+- Share & mobile polish: shorter Share label, Custom background, compact mobile navigation and dedicated installation icons.
+- V1.2 candidate: extend branded Share to more tools using per-tool result snapshots, explicit privacy checks and existing local-only photo editor. Prioritize effective hourly rate, job offer comparison, rotating shift calendar; no new calculator required.
+- Pending actual device home-screen icon, mobile Safari, and all prior online acceptance checks.

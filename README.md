@@ -26,3 +26,6 @@ Local Chromium direct-source test harness (simulated browser storage) verified 2
 
 ## V1.1 — Everyday Experience
 Search-first homepage with six featured tools, local favorites/recent shown only when populated, and all 28 existing tool links. Share cards support four presets plus locally selected JPEG/PNG/WebP backgrounds, fit, position, blur and dark overlay. Photos are transient and not uploaded or saved; inspect the photo before sharing even in result privacy mode. Existing URLs, calculators, data keys and branding are retained. Real-device PWA and native share remain to be verified.
+
+## V1.1.1 — Share & Mobile Polish
+Short Share buttons with curved arrow; Custom background and explicit Choose photo. Mobile header controls, single-column long fields, consistent controls and Income Clock advanced options. Dedicated opaque Apple touch/PWA icons, original website logo unchanged. Existing storage keys and calculator scripts unchanged. Actual iOS icon rendering and real-device offline/reboot tests remain pending.
