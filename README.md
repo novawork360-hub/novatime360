@@ -42,3 +42,11 @@ Chromium 中直接加载实际 HTML/CSS/JS 内容测试了 11 个工具的默认
 - Device clock accuracy and local storage availability are required. A powered-off device does not run JavaScript: saved timestamps reconstruct elapsed time. Offline PWA startup, wake lock, install and native clipboard/fullscreen are subject to browser support.
 - Tests: Node calendar math (leap year, DST, midnight, dated change, paused elapsed time, roster and PTO), HTML link/id audit, Chromium direct-source functional tests with simulated storage and 390px layout. HTTP navigation blocked in test environment; actual offline cache, physical power-off and production deployment not verified.
 - Upload update files over V0.4 without deleting other files. Retain Google/Bing/IndexNow and ads.txt. No ads installed by this update.
+
+## V0.6 — Smart Work
+- Three new tools: Smart Leave Planner, Payday Countdown, Paycheck Checker.
+- Optional local roster overrides and PTO date estimates; explicit imports into leave/paycheck tools.
+- Tracker: manual corrections use UTC, preserve existing v1 storage, add notes, backup and break totals.
+- Income Clock: adaptive rate precision, compact view, display themes and install guidance. No changes to timestamp allocation or storage schema.
+- Actual PWA install, device reboot and offline tests remain pending. No native widget, notifications while closed or cloud sync. Paycheck imports use recorded gross rates, not automatic overtime, and are session-only.
+- Build: existing build.py calls v05_pages then v06_pages; deploy static HTML and assets, no build required.

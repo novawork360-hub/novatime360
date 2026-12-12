@@ -64,3 +64,7 @@ print('Built 20 pages; '+('canonical URLs and sitemap generated.' if BASE else '
 # V0.5: extend generated V0.4 pages with the work and income tools.
 from v05_pages import apply as apply_v05
 apply_v05(ROOT)
+
+# V0.6 smart work tools
+from v06_pages import apply as apply_v06
+apply_v06(ROOT)
