@@ -1,6 +1,6 @@
-# NovaTime360 v0.3
+# NovaTime360 v0.4
 
-English, dependency-free static website: 11 calculators, home, About, Privacy, Terms, and a 404 page. No accounts, paid APIs, backend or live ads. Cloudflare Web Analytics is installed.
+English, dependency-free static website: 14 calculators, home, About, Privacy, Terms, Contact and a 404 page. No accounts, paid APIs, backend or live ads. Cloudflare Web Analytics is installed.
 
 ## 本地预览
 解压 ZIP，双击 `index.html`，即可打开首页并使用工具。所有功能在浏览器内运行。每个工具为独立页面。
@@ -28,3 +28,8 @@ python build.py
 
 ## 已进行的测试
 Chromium 中直接加载实际 HTML/CSS/JS 内容测试了 11 个工具的默认结果、跨午夜、24 小时夜班、无效休息时间、双周及每日双班、重叠班次、CSV 下载、增减任务、闰年、日期偏移、假日、反向换算、时长减法及 390px 移动宽度溢出检查。通过 JS 语法检查。测试环境禁止本地 URL 导航，因此尚未验证真实网络部署及浏览器页面跳转；正式部署后仍需进行端到端检查。打印界面未做完整 PDF 版面测试。
+
+## V0.4
+- Brand logo and purple-blue accents, Clock Out Calculator, Effective Hourly Rate Calculator and Live Pay Calculator.
+- Live Pay offers hourly sessions and calendar-day allocation of monthly income. These estimates are not actual payments. Optional local storage, pause/resume, copy and fullscreen. Home-screen shortcut depends on browser; native widgets and background display are not included.
+- V0.4 checks: Chromium direct-source tests with simulated storage and clock: 14 tool cards, original 11 default outputs, new calculator normal/invalid inputs, live pay pause/resume and restored paused state, month rollover, clear storage and 390px layout. Internal paths, canonical tags, analytics and 19 sitemap URLs checked. Actual browser navigation, storage persistence, fullscreen and clipboard require deployment testing.
