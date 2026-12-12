@@ -68,3 +68,6 @@ Shared locale pickers, local Preferences and five bottom-aligned brand signature
 - Added original logo to footer brand.
 - Kept Nova Purple and Dark only in header and Preferences. Existing Light migrates to Nova Purple; System resolves once to Dark or Nova Purple.
 - Updated Income Clock service-worker cache version. Calculator logic, URLs and saved financial data formats unchanged.
+
+## V0.8 — Smart Life & Sharing
+Adds 2 tools, local PNG sharing, favorites/recent tools, and an initial offline holiday manager. Holiday snapshots are limited to listed regions and 2026–2027. See source links in the manager; verify changes and employer schedules. No paid API. Original generation scripts predate this release: do not regenerate over hand-maintained pages.
