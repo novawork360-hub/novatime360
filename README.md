@@ -71,3 +71,6 @@ Shared locale pickers, local Preferences and five bottom-aligned brand signature
 
 ## V0.8 — Smart Life & Sharing
 Adds 2 tools, local PNG sharing, favorites/recent tools, and an initial offline holiday manager. Holiday snapshots are limited to listed regions and 2026–2027. See source links in the manager; verify changes and employer schedules. No paid API. Original generation scripts predate this release: do not regenerate over hand-maintained pages.
+
+## V0.9 Personal Workspace & Sharing
+Upload this incremental release over V0.8. Do not run legacy generator scripts. Workspace is a non-indexed dashboard, not a calculator. Existing settings and storage keys are preserved.

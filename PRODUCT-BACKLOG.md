@@ -12,3 +12,9 @@ Next release discussion (not approved for development yet):
 - Review search traffic, indexing and actual usage before adding more tools.
 
 When discussing any new release, review this backlog and add newly proposed tools before deciding scope.
+
+## V0.9
+- Share card typography, stacked original logo, snapshot date near results, optional site address and dots-only privacy.
+- Read-only My Workspace and explicit effective-rate transfer.
+- Meeting cost and time savings calculators.
+- Pending: real-device shutdown/PWA tests (Dec 14), broader verified holiday coverage, multi-item purchase comparisons, richer benefits, cross-brand links, localization, native widgets.
