@@ -50,3 +50,11 @@ Chromium 中直接加载实际 HTML/CSS/JS 内容测试了 11 个工具的默认
 - Income Clock: adaptive rate precision, compact view, display themes and install guidance. No changes to timestamp allocation or storage schema.
 - Actual PWA install, device reboot and offline tests remain pending. No native widget, notifications while closed or cloud sync. Paycheck imports use recorded gross rates, not automatic overtime, and are session-only.
 - Build: existing build.py calls v05_pages then v06_pages; deploy static HTML and assets, no build required.
+
+## V0.7 — Global Time & Brand
+
+Adds four browser-only tools (Time Zone Converter, Meeting Planner, Deadline Converter, World Clock), a shared website theme, searchable IANA zone suggestions, and branded result cards for five selected tools. Income Clock defaults to six decimals for new sessions; existing saved precision is respected. The central rate line stops showing a positive live rate when a work session is paused or not started. Existing storage keys and timestamp calculations are retained. The service worker cache is versioned for the new assets.
+
+Meeting search uses 30-minute candidate starts, same-day working windows and optional weekdays. Time-zone calculations use browser IANA data; nonexistent local times are rejected and repeated times may be selected explicitly. World Clock uses the device clock and stores the city list locally. Holiday data is still entered manually. No native widgets or server-side clock verification are included.
+
+Deployment: upload the V0.7 patch at repository root, preserving verification files and existing assets. Do not rerun older page-generation scripts over the updated HTML; they were not updated to regenerate the V0.7 markup. After deployment verify the new pages and service worker update, real installation/offline use and the physical device shutdown/restart checklist.
