@@ -1,6 +1,6 @@
-# NovaTime360 v0.4
+# NovaTime360 v0.5
 
-English, dependency-free static website: 14 calculators, home, About, Privacy, Terms, Contact and a 404 page. No accounts, paid APIs, backend or live ads. Cloudflare Web Analytics is installed.
+English, dependency-free static website: 17 calculators, home, About, Privacy, Terms, Contact and a 404 page. No accounts, paid APIs, backend or live ads. Cloudflare Web Analytics is installed.
 
 ## 本地预览
 解压 ZIP，双击 `index.html`，即可打开首页并使用工具。所有功能在浏览器内运行。每个工具为独立页面。
@@ -33,3 +33,12 @@ Chromium 中直接加载实际 HTML/CSS/JS 内容测试了 11 个工具的默认
 - Brand logo and purple-blue accents, Clock Out Calculator, Effective Hourly Rate Calculator and Live Pay Calculator.
 - Live Pay offers hourly sessions and calendar-day allocation of monthly income. These estimates are not actual payments. Optional local storage, pause/resume, copy and fullscreen. Home-screen shortcut depends on browser; native widgets and background display are not included.
 - V0.4 checks: Chromium direct-source tests with simulated storage and clock: 14 tool cards, original 11 default outputs, new calculator normal/invalid inputs, live pay pause/resume and restored paused state, month rollover, clear storage and 390px layout. Internal paths, canonical tags, analytics and 19 sitemap URLs checked. Actual browser navigation, storage persistence, fullscreen and clipboard require deployment testing.
+
+## V0.5 Work & Income Update
+- Income Clock: fixed IANA time zone, day/month/year, multiple monthly income sources, dated changes, goal periods, precision, privacy display, JSON backup/restore, optional screen wake lock, PWA manifest and offline cache. Initial income baseline is modeled for earlier dates; future changes recorded at application time. No native widget or cloud synchronization.
+- Rotating Shift Calendar: 12 months, custom cycles, compare shared off days, estimated hours and pay, CSV and all-day ICS export.
+- Time Clock Tracker: clock in/break/resume/out, optional local records, monthly filter, CSV event log. Shares timestamp math with Income Clock, but does not synchronize the two separate sessions or directly import to Time Card.
+- PTO Calculator: per-period accrual, planned leave, optional balance cap. No automatic legal rules or carryover expiry.
+- Device clock accuracy and local storage availability are required. A powered-off device does not run JavaScript: saved timestamps reconstruct elapsed time. Offline PWA startup, wake lock, install and native clipboard/fullscreen are subject to browser support.
+- Tests: Node calendar math (leap year, DST, midnight, dated change, paused elapsed time, roster and PTO), HTML link/id audit, Chromium direct-source functional tests with simulated storage and 390px layout. HTTP navigation blocked in test environment; actual offline cache, physical power-off and production deployment not verified.
+- Upload update files over V0.4 without deleting other files. Retain Google/Bing/IndexNow and ads.txt. No ads installed by this update.

@@ -60,3 +60,7 @@ else:
  (ROOT/'sitemap.xml').unlink(missing_ok=True)
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\n'+('Sitemap: '+BASE+'/sitemap.xml\n' if BASE else ''))
 print('Built 20 pages; '+('canonical URLs and sitemap generated.' if BASE else 'preview mode: configure SITE_URL for canonical URLs and sitemap.'))
+
+# V0.5: extend generated V0.4 pages with the work and income tools.
+from v05_pages import apply as apply_v05
+apply_v05(ROOT)
