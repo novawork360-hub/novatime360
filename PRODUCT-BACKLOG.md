@@ -24,3 +24,8 @@ When discussing any new release, review this backlog and add newly proposed tool
 - Approved Discover the Nova ecosystem home card; NovaWork360 side requires separate update and exact deployed logo verification.
 - NSW and NZ observed holiday snapshots added for 2026–2027. Other regions and direct roster/meeting holiday integration remain pending; retain user overrides.
 - Still pending: V0.9 and V1.0 production acceptance; physical shutdown/PWA checklist (Dec 14); more detailed calculator edge-case and accessibility tests; actual Search Console, Bing, Cloudflare and AdSense review. No new tools until user feedback and search data support them.
+
+## V1.1
+- Search-first homepage and customizable local photo share backgrounds for the existing six share tools. No account or additional tool.
+- Optional sign-in / cross-device sync: reconsider only when demand and privacy/security requirements justify it.
+- Outstanding: physical device/PWA tests, broader holiday coverage, reverse NovaWork360 ecosystem link, real analytics/AdSense review.
