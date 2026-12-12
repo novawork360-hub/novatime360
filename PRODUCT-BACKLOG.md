@@ -44,3 +44,9 @@ When discussing any new release, review this backlog and add newly proposed tool
 ## V1.2.1
 - Simplify Share rather than add controls. Fixed full photo, 60% shade, white text, two-decimal share money; adaptive measured spacing. Keep existing 12 share tools. Do not restore removed controls without a clear user need.
 - Real-device share and previous acceptance checks remain pending.
+
+## V1.3 connected time experience
+- Scheduled Shift, mobile Focus mode, simplified income-change controls, optional Income Clock → Time Price transfer. Calendar-income equivalent is not paid labor time.
+- Future: keep Expense Tracker separate with quick name + amount entry, optional categories/date, undo; recurring commitments separate from one-time expenses. Monthly budgets and actual transactions must not double count. Fixed costs reduce accrual rate; actual one-time transactions reduce cumulative balance once.
+- Future: Net Income Clock (estimated surplus, not bank balance), purchase goals (income equivalents not savings), My Workspace summaries; optional account/cloud sync only after local model and privacy/security are proven. No forced login.
+- Design principle: independent tools, explicit local data transfers, minimal UI. No multi-shift scheduler or expense ledger in V1.3.

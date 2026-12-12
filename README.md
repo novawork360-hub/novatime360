@@ -39,3 +39,6 @@ Short Share buttons with curved arrow; Custom background and explicit Choose pho
 ## V1.2.1 — Share Simplification Patch
 - 12 share tools, same styles and fixed brand. Removed precision, photo layout, text color, overlay, fit, blur and position controls; custom photos center-crop to fill the card with fixed 60% black overlay and white text. Only Choose/Change/Remove photo remain. Customize content starts collapsed unless no result is selected. Income Clock money uses two decimals; nonzero values rounding to zero display a less-than-one-cent threshold. No change to calculator precision or storage.
 - Canvas layout uses measured text bounds and explicit vertical gaps, including single results, goals, captions, and brand. Both PNG sizes retained. PWA cache version bumped.
+
+### V1.3 Connected Time Experience
+One scheduled shift with fixed or hourly pay, optional timed unpaid break, explicit save and timestamp recovery using existing Remember settings. Overnight shifts supported; ambiguous/nonexistent DST times rejected. Mobile Focus mode uses a page overlay, desktop native fullscreen where available. Optional Time Cost panel transfers a purchase and rate reference to Time Price via one-time sessionStorage; calendar-income hours are not working hours. No cloud account or new core tool.
