@@ -45,3 +45,6 @@ One scheduled shift with fixed or hourly pay, optional timed unpaid break, expli
 
 ## V1.3.1 — Official Domain & Brand Identity
 Deploy this patch only after https://novatime360.com/ is attached to the existing Pages project and HTTPS works. See DOMAIN-MIGRATION.md for the ordered cutover and private local-data backup/restore. All 28 tools and 12 share entries are unchanged except public domain branding. Keep existing Google/Bing/IndexNow verification files and ads.txt. The legacy iCalendar UID namespace in work-v5.js remains unchanged for event identity compatibility. No redirect is activated by this patch.
+
+## V1.3.2 — Brand Alignment
+Static light/dark responsive footer on all existing site pages, category links, public changelog, contact anchors for suggestions and issues, and removal of the About contact arrow. Keeps 28 calculators, 12 share-enabled tools, existing storage and domain configuration. Changelog is a support page, not a calculator. Upload incremental ZIP to existing main branch; no generator run.

@@ -54,3 +54,7 @@ When discussing any new release, review this backlog and add newly proposed tool
 ## V1.3.1
 - Formal domain, founder/About identity and cutover checklist prepared. Domain activation, search properties, analytics, ads eligibility, and reverse NovaWork link require owner verification.
 - Preserve local-first architecture; do not add an account or cloud storage in this release.
+
+## V1.3.2 — Brand Alignment
+- Shared Nova visual standard: original logos/colors, bare principle glyphs with no colored icon background, white/surface footer with brand and Products/About/Resources columns, plain Contact button, ecosystem links. NovaWork360 change is a separate release; verify its actual domain before changing cross-links.
+- Preserve founder portrait and philosophy, user data and calculators. Keep actual device and domain acceptance checks outstanding until verified.
