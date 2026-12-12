@@ -63,3 +63,6 @@ When discussing any new release, review this backlog and add newly proposed tool
 - No decorative arrows in links, buttons, tool cards or ecosystem entry points; preserve meaningful interaction controls (select, expand, calendar, ordering and Share).
 - Founder portrait has no visible caption; keep the original photo, centered square layout, biography and philosophy.
 - Real-device launch acceptance remains pending; no new features in this patch.
+
+### V1.3.4 visual standard
+Avoid duplicate visible labels. Keep public release notes off the website. Share uses the original logo alongside the brand name, fixed URL, white text and 60% full-photo overlay; fit results continuously by measured space, no abrupt 3-to-4 field size change. Income Clock share begins with selected data, not a large tool title.

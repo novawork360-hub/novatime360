@@ -51,3 +51,6 @@ Static light/dark responsive footer on all existing site pages, category links, 
 
 ## V1.3.3 — Visual Cleanup
 Removed decorative navigation arrows and the founder portrait caption. Functional navigation controls and Share icon remain. No calculator, storage schema, domain or logo changes.
+
+## V1.3.4 — Share Polish & UI Cleanup
+Simplified home search, live monthly status, data-first share layout and compact brand signature. Nonzero tiny income rates retain precision; other amounts retain two-decimal display. Retired public changelog: remove changelog/index.html from the deployed repository after uploading the patch.

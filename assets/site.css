@@ -86,3 +86,6 @@ footer.nova-footer-v132{display:block;background:var(--surface);color:var(--mute
 @media(max-width:780px){footer.nova-footer-v132{padding:28px 20px 18px}.nova-footer-v132 .nova-footer-grid{grid-template-columns:1fr;gap:24px}.nova-footer-v132 nav.nova-footer-nav{gap:18px}.nova-footer-v132 .nova-footer-column a{min-height:32px;display:flex;align-items:center}}
 @media(max-width:420px){footer.nova-footer-v132{padding:24px 16px 18px}.nova-footer-v132 nav.nova-footer-nav{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"products about" "products resources";gap:20px 16px}.nova-footer-v132 .nova-footer-column:nth-child(1){grid-area:products}.nova-footer-v132 .nova-footer-column:nth-child(2){grid-area:about}.nova-footer-v132 .nova-footer-column:nth-child(3){grid-area:resources}.nova-footer-v132 .nova-footer-bottom{margin-top:20px;flex-direction:column}}
 @media print{footer.nova-footer-v132{display:none!important}}
+
+/* V1.3.4: empty technical note does not occupy space. */
+#live-extra[hidden]{display:none!important}
