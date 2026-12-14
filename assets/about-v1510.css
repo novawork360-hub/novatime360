@@ -1,0 +1,70 @@
+/* NovaTime360 V1.5.10 — About, scoped to this page only. */
+.about-v1510{--ab-ink:var(--ink,#21143e);--ab-muted:var(--muted,#514862);--ab-purple:var(--link,#6733c5);--ab-surface:var(--surface,#faf8ff);--ab-border:var(--border,#dfd7ee);--ab-light:#f0e9fc;--ab-wave:#b69ae9;--ab-gap:16px}
+.about-v1510 .layout{padding-top:22px;padding-bottom:44px}
+.about-v1510 main{max-width:1180px;width:100%;min-width:0}
+.about-v1510 main h1,.about-v1510 main h2,.about-v1510 main h3{color:var(--ab-ink);overflow-wrap:break-word}
+.about-v1510 .about-crumb{display:flex;align-items:center;gap:9px;margin:0 0 20px;font-size:13px}
+.about-v1510 .about-hero{position:relative;isolation:isolate;overflow:hidden;display:block;padding:38px 38px 40px;border:1px solid var(--ab-border);border-radius:20px;margin:0 0 22px;background:linear-gradient(115deg,#ede6fc 0%,#f0eafa 49%,#e1d3f9 100%)}
+.about-v1510 .about-hero h1{position:relative;font-size:clamp(32px,4.3vw,52px);font-weight:800;letter-spacing:-1.6px;line-height:1.12;margin:0 0 12px;max-width:720px}
+.about-v1510 .about-hero p{position:relative;font-size:16px;line-height:1.6;max-width:660px;margin:0;color:var(--ab-muted)}
+.about-v1510 .about-hero-waves{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.about-v1510 .about-hero-waves::before,.about-v1510 .about-hero-waves::after{content:'';position:absolute;width:65%;height:180%;border-radius:50%;right:-18%;bottom:-105%;transform:rotate(-27deg);background:linear-gradient(135deg,#dbc6fa,#9c74df 60%,#d6c2f4);opacity:.55;border-top:1px solid #f7f0ff}
+.about-v1510 .about-hero-waves::after{width:62%;height:210%;right:-26%;bottom:-110%;transform:rotate(-48deg);opacity:.5;background:linear-gradient(125deg,#e3d1fa,#b191eb 65%,#9975dc)}
+.about-v1510 .about-bento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ab-gap);align-items:stretch;margin:0 0 36px}
+.about-v1510 .about-founder-card,.about-v1510 .about-tile{position:relative;isolation:isolate;min-width:0;overflow:hidden;border:1px solid var(--ab-border);border-radius:17px;background:var(--ab-surface);padding:22px;box-shadow:0 4px 16px #28134d06}
+.about-v1510 .about-founder-card{grid-row:span 2;padding:16px 18px 20px;display:flex;flex-direction:column}
+.about-v1510 .about-portrait{margin:0 0 17px;max-width:none;width:100%}
+.about-v1510 .about-portrait img{display:block;width:100%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:11px;background:#68686a}
+.about-v1510 .about-eyebrow{font-size:11px;letter-spacing:1.35px;font-weight:750;color:var(--ab-purple);line-height:1.4;margin:0 0 6px;text-transform:uppercase}
+.about-v1510 .about-founder-card h2{font-size:28px;letter-spacing:-.75px;line-height:1.16;margin:0 0 6px}
+.about-v1510 .about-founder-card p{font-size:14px;line-height:1.6;color:var(--ab-muted);margin:0}
+.about-v1510 .about-founder-card .about-role{color:var(--ab-purple);font-weight:700;font-size:12.5px;margin:0 0 11px}
+.about-v1510 .about-symbol{width:27px;height:27px;display:block;color:var(--ab-purple);margin:0 0 11px;background:none;border:0;box-shadow:none;flex:none}
+.about-v1510 .about-tile{min-height:195px;display:flex;flex-direction:column;align-items:flex-start;background:linear-gradient(135deg,var(--ab-surface) 35%,color-mix(in srgb,var(--ab-surface) 86%,var(--ab-wave)))}
+.about-v1510 .about-tile h3{font-size:20px;line-height:1.22;letter-spacing:-.45px;margin:0 0 8px;position:relative;z-index:1}
+.about-v1510 .about-tile-text{width:100%;max-width:calc(100% - 72px);z-index:1;font-size:14px;line-height:1.55;color:var(--ab-muted);overflow-wrap:anywhere}
+.about-v1510 .about-tile-text p,.about-v1510 .about-tile-text ul{margin:0;padding:0}
+.about-v1510 .about-tile-text ul{list-style:none;display:grid;gap:5px}
+.about-v1510 .about-tile-text li{position:relative;padding-left:15px}
+.about-v1510 .about-tile-text li:before{content:'✓';color:var(--ab-purple);position:absolute;left:0;font-weight:750}
+.about-v1510 .about-art{position:absolute;z-index:0;right:8px;bottom:12px;width:clamp(64px,8vw,114px);height:auto;opacity:.8;pointer-events:none;filter:drop-shadow(0 6px 8px #9167d333)}
+.about-v1510 .about-section{margin:0 0 30px}
+.about-v1510 .about-section-head{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 17px}
+.about-v1510 .about-section-head h2,.about-v1510 .about-ecosystem h2{font-size:clamp(24px,2.7vw,30px);line-height:1.2;letter-spacing:-.7px;margin:0}
+.about-v1510 .about-section-head p{color:var(--ab-muted);font-size:14px;line-height:1.5;max-width:440px;margin:0;padding-left:20px;border-left:1px solid var(--ab-border)}
+.about-v1510 .about-focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ab-gap)}
+.about-v1510 .about-focus .about-tile{min-height:154px;padding:19px 21px}
+.about-v1510 .about-focus .about-art{width:clamp(58px,8vw,110px)}
+.about-v1510 .about-quote{position:relative;display:flex;align-items:flex-start;gap:18px;color:var(--ab-ink);background:linear-gradient(115deg,#f1eafa,#e8ddfa);border:1px solid var(--ab-border);border-radius:16px;padding:22px 26px;margin:0 0 30px}
+.about-v1510 .about-quote-mark{color:#9670d2;font-family:Georgia,serif;font-size:68px;line-height:.85;flex:none}
+.about-v1510 .about-quote .about-eyebrow{color:var(--ab-purple)}
+.about-v1510 .about-quote blockquote{color:var(--ab-ink);font-family:Georgia,serif;font-size:18px;line-height:1.55;font-style:italic;font-weight:400;margin:0 0 10px;padding:0;border:0}
+.about-v1510 .about-quote p{color:var(--ab-muted);font-size:13px;margin:0}
+.about-v1510 .about-ecosystem{padding:23px 25px;background:linear-gradient(120deg,#f0e9fc,#eae3fa);border-radius:17px}
+.about-v1510 .about-ecosystem h2{margin:0 0 17px}
+.about-v1510 .about-products,.about-v1510 .about-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ab-gap)}
+.about-v1510 .about-product{display:flex;align-items:center;gap:14px;padding:19px;background:var(--ab-surface);border:1px solid var(--ab-border);border-radius:13px;color:var(--ab-ink);min-width:0}
+.about-v1510 .about-product>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.about-v1510 .about-product:hover{border-color:var(--ab-purple);text-decoration:none}
+.about-v1510 .about-product img{width:54px;height:54px;object-fit:contain;flex:none}
+.about-v1510 .about-arrow{color:var(--ab-purple);font-size:20px;flex:none}
+.about-v1510 .about-notes{margin-bottom:24px}
+.about-v1510 .about-notes article{padding:19px 21px;background:var(--ab-surface);border:1px solid var(--ab-border);border-radius:14px;min-width:0}
+.about-v1510 .about-notes h2{font-size:17px;margin:0 0 8px;line-height:1.3}
+.about-v1510 .about-notes p,.about-v1510 .about-contact p{font-size:14px;line-height:1.6;color:var(--ab-muted);margin:0}
+.about-v1510 .about-privacy-note{grid-column:1/-1}
+.about-v1510 .about-contact{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:20px 22px;border:1px solid var(--ab-border);border-radius:15px;background:var(--ab-surface)}
+.about-v1510 .about-contact h2{font-size:25px;letter-spacing:-.5px;margin:0 0 5px}
+.about-v1510 .about-contact .primary-link{white-space:normal;text-align:center}
+[data-nova-theme=dark] .about-v1510{--ab-wave:#524174;--ab-light:#2d2440}
+[data-nova-theme=dark] .about-v1510 .about-hero{background:linear-gradient(115deg,#29203f,#38265c)}
+[data-nova-theme=dark] .about-v1510 .about-hero-waves{opacity:.24}
+[data-nova-theme=dark] .about-v1510 .about-quote,[data-nova-theme=dark] .about-v1510 .about-ecosystem{background:linear-gradient(120deg,#2a223e,#37294f)}
+[data-nova-theme=dark] .about-v1510 .about-art{opacity:.56}
+@media(max-width:1050px){.about-v1510 .about-tile-text{max-width:calc(100% - 54px)}.about-v1510 .about-art{width:74px}.about-v1510 .about-tile{padding:18px}.about-v1510 .about-founder-card{padding:15px}}
+@media(max-width:850px){.about-v1510 .about-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.about-v1510 .about-founder-card{grid-row:auto;grid-column:1/-1;display:grid;grid-template-columns:minmax(130px,180px) minmax(0,1fr);column-gap:20px;align-content:start;align-items:start}.about-v1510 .about-founder-card .about-portrait{grid-row:span 5;margin:0}.about-v1510 .about-founder-card .about-eyebrow{align-self:end}.about-v1510 .about-section-head{align-items:flex-start;flex-direction:column;gap:8px}.about-v1510 .about-section-head p{padding:0;border:0}.about-v1510 .about-focus .about-tile-text{max-width:100%}.about-v1510 .about-focus .about-art{display:none}}
+@media(max-width:560px){.about-v1510 .layout{padding:15px 12px 32px}.about-v1510 .about-hero{padding:25px 20px;margin-bottom:14px;border-radius:15px}.about-v1510 .about-hero h1{font-size:32px;letter-spacing:-1px}.about-v1510 .about-hero p{font-size:14px}.about-v1510 .about-hero-waves{opacity:.55}.about-v1510 .about-bento,.about-v1510 .about-focus-grid,.about-v1510 .about-products,.about-v1510 .about-notes{grid-template-columns:1fr;gap:10px}.about-v1510 .about-bento{margin-bottom:27px}.about-v1510 .about-founder-card{grid-template-columns:1fr;gap:0;padding:16px}.about-v1510 .about-founder-card .about-portrait{grid-row:auto;max-width:280px;margin:0 auto 15px}.about-v1510 .about-tile{min-height:148px;padding:17px}.about-v1510 .about-tile-text{max-width:calc(100% - 72px);font-size:13.5px}.about-v1510 .about-focus .about-tile{min-height:126px;padding:16px}.about-v1510 .about-focus .about-art{display:block;width:76px}.about-v1510 .about-focus .about-tile-text{max-width:calc(100% - 72px)}.about-v1510 .about-quote{gap:10px;padding:17px 15px}.about-v1510 .about-quote-mark{font-size:44px}.about-v1510 .about-quote blockquote{font-size:16px}.about-v1510 .about-ecosystem{padding:17px}.about-v1510 .about-product{padding:15px;gap:11px}.about-v1510 .about-product img{width:46px;height:46px}.about-v1510 .about-contact{flex-direction:column;align-items:stretch;padding:17px}.about-v1510 .about-privacy-note{grid-column:auto}}
+/* Reserve the illustration's own space: no overlap with live text. */
+@media(min-width:1051px){.about-v1510 .about-tile-text{max-width:calc(100% - 108px)}}
+@media(min-width:561px) and (max-width:1050px){.about-v1510 .about-tile-text{max-width:calc(100% - 72px)}}
+@media(min-width:561px) and (max-width:850px){.about-v1510 .about-focus .about-tile-text{max-width:100%}}
