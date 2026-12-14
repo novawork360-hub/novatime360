@@ -1,0 +1,13 @@
+/* V1.5.8 — homepage only. Legacy saved panels remain for the existing storage handlers. */
+.home-v158 .home-saved-panel{display:none!important}
+.home-v158 #tools .nova-catalog-head{gap:10px 16px;align-items:center;flex-wrap:nowrap;min-width:0}
+.home-v158 #tools .nova-catalog-head h2{flex:0 0 auto;white-space:nowrap}
+.home-v158 #tools .category-jumps{flex:0 1 auto;display:flex;flex-wrap:nowrap;gap:5px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px 2px 6px;min-width:0;max-width:100%;align-items:center}
+.home-v158 #tools .category-jumps button{white-space:nowrap;flex:none;padding-inline:10px;min-height:36px}
+.home-v158 #tools .category-jumps button:focus-visible{outline:2px solid var(--accent,#6733c5);outline-offset:-2px}
+.home-v158 #tools .nova-personal-info{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;color:var(--muted);font-size:13px}
+.home-v158 #tools .nova-personal-clear{background:none;border:0;color:var(--link);font:inherit;font-weight:650;min-height:36px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.home-v158 #tools .nova-personal-clear:hover{text-decoration:underline}
+.home-v158 #tools .nova-personal-info[hidden],.home-v158 #tools .nova-personal-clear[hidden],.home-v158 #tools .catalog-item[hidden],.home-v158 #tools .tool-group[hidden],.home-v158 #tools .tool-card[hidden]{display:none!important}
+@media(max-width:1050px){.home-v158 #tools .nova-catalog-head{flex-wrap:wrap;gap:8px}.home-v158 #tools .category-jumps{flex:1 1 100%;width:100%;padding-inline:1px}.home-v158 #tools .category-jumps button{min-height:40px}}
+@media(max-width:640px){.home-v158 #tools .category-jumps button{min-height:44px;padding-inline:12px}.home-v158 #tools .nova-personal-clear{min-height:44px}}
