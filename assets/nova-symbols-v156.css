@@ -1,0 +1,11 @@
+/* V1.5.6 — catalog-only presentation. Preserve card geometry and all hero styles. */
+.home-v152 #tools .nova-tool-glyph,[data-nova-theme=dark] .home-v152 #tools .nova-tool-glyph{
+ background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+ color:#6733c5;--nova-symbol-cut:var(--surface,#f7f5ff);--nova-symbol-soft:#d5c0f7;
+}
+[data-nova-theme=dark] .home-v152 #tools .nova-tool-glyph{color:#c6a7fa;--nova-symbol-cut:var(--surface,#272039);--nova-symbol-soft:#7050a2}
+.home-v152 #tools .nova-tool-glyph svg.nova-symbol-v156{width:28px;height:28px;flex:none;display:block;overflow:visible}
+.nova-symbol-v156 .nova-symbol-cut{fill:var(--nova-symbol-cut,#fff)}
+.nova-symbol-v156 .nova-symbol-cut-stroke{stroke:var(--nova-symbol-cut,#fff);fill:none}
+.nova-symbol-v156 .nova-symbol-soft{fill:var(--nova-symbol-soft,#d5c0f7)}
+@media(max-width:640px){.home-v152 #tools .nova-tool-glyph svg.nova-symbol-v156{width:26px;height:26px}}
