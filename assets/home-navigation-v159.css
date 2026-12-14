@@ -1,0 +1,15 @@
+/* V1.5.9 — no wrap, comfortable spacing, personal filters without pills. */
+.home-v159 #tools .category-jumps{flex-wrap:nowrap!important;gap:7px;overflow-x:auto;align-items:center;min-width:0;max-width:100%;scrollbar-width:thin}
+.home-v159 #tools .category-jumps button[data-category]{flex:none;white-space:nowrap;padding-inline:12px}
+.home-v159 #tools .nova-personal-nav{display:flex;flex:0 0 auto;flex-wrap:nowrap;align-items:center;gap:12px;white-space:nowrap}
+.home-v159 #tools .category-jumps .nova-personal-nav{padding-left:10px;border-left:1px solid var(--border)}
+.home-v159 #tools .nova-personal-bottom{display:flex;justify-content:center;align-items:center;margin:18px 0 2px;padding:10px 0 0;border-top:1px solid var(--border)}
+.home-v159 #tools .nova-personal-bottom[hidden]{display:none!important}
+html:is([data-nova-theme],:not([data-nova-theme])) body.home-v159 #tools .nova-personal-nav button[data-personal-filter]{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;gap:5px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--link,#6733c5)!important;font-size:12px;font-weight:650;line-height:1.35;padding:8px 3px!important;min-height:36px;white-space:nowrap;cursor:pointer}
+html:is([data-nova-theme],:not([data-nova-theme])) body.home-v159 #tools .nova-personal-nav button[data-personal-filter][aria-pressed=true]{background:transparent!important;color:var(--link,#6733c5)!important;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.home-v159 #tools .nova-personal-nav button[data-personal-filter] svg{width:16px;height:16px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.home-v159 #tools .nova-personal-nav button[data-personal-filter][aria-pressed=true] svg{stroke-width:2.4}
+.home-v159 #tools .nova-personal-nav button:focus-visible{outline:2px solid var(--accent,#6733c5);outline-offset:2px;border-radius:4px!important}
+@media(hover:hover){.home-v159 #tools .nova-personal-nav button:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(max-width:1050px){.home-v159 #tools .nova-personal-nav button[data-personal-filter]{min-height:40px}}
+@media(max-width:640px){.home-v159 #tools .nova-personal-nav button[data-personal-filter]{min-height:44px;padding-inline:8px!important;font-size:13px}.home-v159 #tools .nova-personal-nav{gap:20px}.home-v159 #tools .category-jumps button[data-category]{min-height:44px}}
