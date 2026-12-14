@@ -1,0 +1,12 @@
+/* V1.5.12 — Approved original PNG, light theme only. Dark theme retains previous design. */
+.about-v1510 .about-hero{background:#f1ebfc url('about-lavender-v1512.png') center right/cover no-repeat;display:flex;flex-direction:column;justify-content:center;min-height:216px;padding:36px 40px;border-color:#e4d9f4;box-shadow:0 4px 18px #36205e06}
+.about-v1510 .about-hero-waves{display:none}
+.about-v1510 .about-hero h1{font-size:clamp(30px,4.2vw,49px);font-weight:750;letter-spacing:-1.6px;line-height:1.14;color:#20133e;margin:0 0 12px;text-wrap:balance}
+.about-v1510 .about-hero h1 .about-brand-number{color:#6733c5}
+.about-v1510 .about-hero p{color:#514661;font-size:16px;line-height:1.65;max-width:650px}
+[data-nova-theme=dark] .about-v1510 .about-hero{background:linear-gradient(95deg,#251c3de8 12%,#2a1c49d9 50%,#322052a8 100%),url('about-hero-v1511.svg') center right/cover no-repeat;border-color:var(--ab-border)}
+[data-nova-theme=dark] .about-v1510 .about-hero h1{color:#f9f5ff}
+[data-nova-theme=dark] .about-v1510 .about-hero h1 .about-brand-number{color:#d3b5ff}
+[data-nova-theme=dark] .about-v1510 .about-hero p{color:#e3d9f4}
+@media(max-width:700px){.about-v1510 .about-hero{padding:28px 24px;min-height:200px;background-position:45% center}.about-v1510 .about-hero h1{font-size:clamp(26px,5.8vw,36px);letter-spacing:-.85px}.about-v1510 .about-hero p{font-size:15px;max-width:100%}}
+@media(max-width:400px){.about-v1510 .about-hero{padding:24px 18px;background-position:20% center}.about-v1510 .about-hero p{font-size:14px}}
