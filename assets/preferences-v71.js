@@ -12,7 +12,9 @@ function time(t,z){return new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-di
 function money(n,c,withCode=true){let opt={minimumFractionDigits:2,maximumFractionDigits:2};try{if(c!=='Other'){let f=new Intl.NumberFormat('en',{style:'currency',currency:c});let r=f.resolvedOptions();opt={minimumFractionDigits:r.minimumFractionDigits,maximumFractionDigits:r.maximumFractionDigits}}}catch{}return (withCode?c+' ':'')+new Intl.NumberFormat('en-US',opt).format(n)}
 function populate(el){for(let [code] of DATA.currencies)if(![...el.options].some(o=>o.value===code))el.add(new Option(code,code));}
 function setCurrency(el,c){if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===c))el.add(new Option(c,c));el.value=c;}
-window.NovaPreferences={get,zone,time,dateTime,formatDate,money,codes,populate,setCurrency};
+window.NovaPreferences={get,zone,time,dateTime,formatDate,money,codes,populate,setCurrency,
+ setProfileDefaults(currency,newZone){if(!codes.includes(currency)||newZone!=='auto'&&!validZone(newZone))throw Error('Invalid profile defaults.');const next={...prefs,currency,zone:newZone};localStorage.setItem(K,JSON.stringify(next));prefs=next;return get();}
+};
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/_/g,' ').toLowerCase().replace(/utc([+-])0(?=\d)/g,'utc$1').replace(/(utc[+-]\d+):00\b/g,'$1').trim();
 const offsets=new Map();function offset(z){if(!offsets.has(z)){let s='';try{s=new Intl.DateTimeFormat('en',{timeZone:z,timeZoneName:'longOffset'}).formatToParts(Date.now()).find(x=>x.type==='timeZoneName').value.replace('GMT','UTC');if(s==='UTC')s='UTC+00:00'}catch{}offsets.set(z,s)}return offsets.get(z)}
 const zrows=DATA.zones.filter(r=>validZone(r[0])).map(([value,country,city,aliases])=>({value,label:country+' — '+city,sub:value+' · '+offset(value),search:country+' '+city+' '+value+' '+aliases+' '+offset(value)}));
@@ -42,4 +44,207 @@ function fill(){let current=read();for(let k of ['currency','zone','time','date'
 b.onclick=()=>{fill();dialog.showModal()};dialog.querySelector('[data-close]').onclick=()=>dialog.close();dialog.querySelector('[data-save]').onclick=()=>{let next=Object.fromEntries(['currency','zone','time','date','week'].map(k=>[k,$('pref-'+k).value]));if(!codes.includes(next.currency)||next.zone!=='auto'&&!validZone(next.zone)){ $('pref-status').textContent='Select a valid currency and time zone.';return;}try{localStorage.setItem(K,JSON.stringify(next));prefs=next;window.NovaTheme?.change($('pref-theme').value);$('pref-status').textContent='Saved. Defaults apply when opening new tools.';}catch{$('pref-status').textContent='Browser storage unavailable. Preferences cannot be saved.';}};dialog.querySelector('[data-reset]').onclick=()=>{try{localStorage.removeItem(K);localStorage.removeItem(REC);prefs={...defaults};window.NovaTheme?.change('purple');fill();$('pref-status').textContent='Defaults restored. Saved tool data has not been changed.'}catch{$('pref-status').textContent='Unable to reset browser preferences.'}};
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();setInterval(()=>{for(let i=instances.length-1;i>=0;i--){let x=instances[i];if(!x.el.isConnected)instances.splice(i,1);else x.sync()}},250);window.addEventListener('storage',e=>{if(e.key===K)prefs=read()});
+})();
+
+/* NovaTime360 V1.6 — local-first shared profile and explicit tool adapters. */
+(()=>{'use strict';
+if(window.NovaProfile)return;
+const KEY='novatime360.profile.v1',SETUP='novatime360.profile.setup.v1',PREF='novatime360.preferences.v1',V=1;
+const profileCssURL=new URL('nova-profile-v16.css',document.currentScript?.src||new URL('/assets/preferences-v71.js',location.origin)).href;
+const P=window.NovaPreferences,$=id=>document.getElementById(id),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const readRaw=k=>{try{return localStorage.getItem(k)}catch{return null}};
+const localZone=()=>Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+const zoneOK=z=>{try{return typeof z==='string'&&!!new Intl.DateTimeFormat('en',{timeZone:z})}catch{return false}};
+const number=(x,min,max,integer=false)=>typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max&&(!integer||Number.isInteger(x));
+const isoDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const timeOK=s=>typeof s==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(s);
+const mins=s=>Number(s.slice(0,2))*60+Number(s.slice(3,5));
+const clone=x=>JSON.parse(JSON.stringify(x));
+const currencies=()=>P?.codes||[];
+const schema={amount:[0,1e9],paidHours:[.01,24],paidWeeks:[.01,52],breakMinutes:[0,1439,true],netMonthly:[0,1e9],livingCosts:[0,1e9],workCosts:[0,1e9],extraHours:[0,24],commuteHours:[0,24],overtimeMultiplier:[1,10],overtimeThreshold:[0,168],payDay:[1,31,true],leaveBalance:[0,366],leaveAccrual:[0,366],leaveUsed:[0,366],annualLeave:[0,366]};
+const choices={period:['monthly','hourly','weekly','annual','irregular'],payFrequency:['monthly','weekly','biweekly','last'],payRule:['none','previous','next'],leavePeriod:['month','week','year','pay']};
+function validate(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||raw.version!==V)throw Error('Unsupported profile version.');
+ const p={version:V};
+ if(!currencies().includes(raw.currency))throw Error('Choose a valid currency.');p.currency=raw.currency;
+ if(raw.zone!=='auto'&&!zoneOK(raw.zone))throw Error('Choose a valid time zone.');p.zone=raw.zone;
+ for(const [k,range] of Object.entries(schema)){if(raw[k]===undefined||raw[k]===null||raw[k]==='')continue;if(!number(raw[k],...range))throw Error('Check '+k+'.');p[k]=raw[k];}
+ for(const [k,opts] of Object.entries(choices)){if(raw[k]===undefined||raw[k]===null||raw[k]==='')continue;if(!opts.includes(raw[k]))throw Error('Check '+k+'.');p[k]=raw[k];}
+ if(own(raw,'workdays')){if(!Array.isArray(raw.workdays)||raw.workdays.length>7||raw.workdays.some(x=>!number(x,0,6,true))||new Set(raw.workdays).size!==raw.workdays.length)throw Error('Choose valid workdays.');if(raw.workdays.length)p.workdays=[...raw.workdays].sort((a,b)=>a-b);}
+ for(const k of ['start','end'])if(raw[k]){if(!timeOK(raw[k]))throw Error('Choose a valid '+k+' time.');p[k]=raw[k];}
+ for(const k of ['payAnchor','shiftAnchor'])if(raw[k]){if(!isoDate(raw[k]))throw Error('Choose a valid '+k+' date.');p[k]=raw[k];}
+ if(raw.shiftPattern){if(typeof raw.shiftPattern!=='string'||raw.shiftPattern.length>180||!/^([DNO](\s+[DNO])*)$/.test(raw.shiftPattern.trim()))throw Error('Shift pattern must contain D, N or O separated by spaces.');p.shiftPattern=raw.shiftPattern.trim();}
+ if(own(p,'amount')&&!p.period)throw Error('Choose a pay type before entering pay.');
+ if(p.period==='irregular')delete p.amount;
+ if(p.leaveAccrual!==undefined&&!p.leavePeriod)throw Error('Choose the leave accrual period.');
+ if(p.start&&p.end&&own(p,'breakMinutes')){let span=(mins(p.end)-mins(p.start)+1440)%1440;if(span===0||p.breakMinutes>=span)throw Error('Break must be shorter than the scheduled shift.');if(p.paidHours===undefined)p.paidHours=(span-p.breakMinutes)/60;}
+ if(p.paidHours!==undefined&&p.breakMinutes!==undefined&&p.paidHours*60+p.breakMinutes>1440.000001)throw Error('Paid hours and breaks cannot exceed 24 hours.');
+ if(own(p,'paidHours')&&own(p,'extraHours')&&p.paidHours+p.extraHours>24)throw Error('Paid and extra work hours cannot exceed 24 hours a day.');
+ if(p.payFrequency!=='monthly')delete p.payDay;
+ if(!['weekly','biweekly'].includes(p.payFrequency))delete p.payAnchor;
+ p.updatedAt=typeof raw.updatedAt==='string'&&Number.isFinite(Date.parse(raw.updatedAt))?raw.updatedAt:new Date().toISOString();
+ return p;
+}
+function get(){try{const raw=readRaw(KEY);return raw?validate(JSON.parse(raw)):null}catch{return null}}
+function derive(p=get()){
+ if(!p)return {};
+ const days=p.workdays?.length, weeks=p.paidWeeks, hours=p.paidHours;
+ const weekly=days&&hours?days*hours:undefined;
+ const annualHours=weekly&&weeks?weekly*weeks:undefined;
+ const monthDays=days&&weeks?days*weeks/12:undefined;
+ let annual,rate;
+ if(own(p,'amount')){
+  if(p.period==='hourly'){rate=p.amount;if(annualHours)annual=rate*annualHours;}
+  if(p.period==='weekly'&&weeks)annual=p.amount*weeks;
+  if(p.period==='monthly')annual=p.amount*12;
+  if(p.period==='annual')annual=p.amount;
+  if(rate===undefined&&annual!==undefined&&annualHours)rate=annual/annualHours;
+ }
+ const monthly=annual===undefined?undefined:annual/12;
+ const netRate=p.netMonthly!==undefined&&annualHours?p.netMonthly*12/annualHours:undefined;
+ const daily=rate!==undefined&&hours?rate*hours:undefined;
+ const surplus=p.netMonthly!==undefined&&p.livingCosts!==undefined?p.netMonthly-p.livingCosts:undefined;
+ return {weekly,annualHours,monthDays,monthly,annual,rate,netRate,daily,surplus,zone:p.zone==='auto'?localZone():p.zone};
+}
+const listeners=new Set();function notify(){const p=get();for(const fn of listeners)try{fn(p)}catch(e){console.warn('Profile listener failed',e)}window.dispatchEvent(new Event('nova:profile-change'));}
+// Separate persistence adapter: later account/sync can replace this implementation without changing tool mappings.
+const storage={get,save(raw){const p=validate({...raw,version:V,updatedAt:new Date().toISOString()});localStorage.setItem(KEY,JSON.stringify(p));try{localStorage.setItem(SETUP,'saved')}catch{};try{P.setProfileDefaults?.(p.currency,p.zone)}catch{};notify();return clone(p)},skip(){try{localStorage.setItem(SETUP,'skipped')}catch{try{sessionStorage.setItem(SETUP,'skipped')}catch{}}},remove(){localStorage.removeItem(KEY);localStorage.setItem(SETUP,'skipped');notify()}};
+const adapters=new Map();function registerAdapter(slug,adapter){if(typeof slug!=='string'||!adapter||typeof adapter.fields!=='function')throw Error('Invalid profile adapter.');adapters.set(slug,{keys:[],note:'Review any remaining inputs.',extra:null,...adapter})}
+window.NovaProfile=Object.freeze({version:V,key:KEY,get,derive,validate,save:storage.save,remove:storage.remove,subscribe(fn){listeners.add(fn);return()=>listeners.delete(fn)},registerAdapter,defaultsFor(slug,p=get()){return p&&adapters.has(slug)?adapters.get(slug).fields(p,derive(p)):{}},registeredTools:()=>[...adapters.keys()]});
+window.addEventListener('storage',e=>{if(e.key===KEY)notify()});
+const adapter=(slug,fields,keys=[],note='',extra=null)=>registerAdapter(slug,{fields,keys,note,extra});
+const cur=p=>p.currency;
+const monthDays=d=>d.monthDays===undefined?undefined:Math.round(d.monthDays);
+const gross=(p,d)=>d.rate;
+const payPeriod=p=>({monthly:'month',weekly:'week',annual:'year',hourly:'hour'}[p.period]);
+const weekend=(p,prefix)=>p.workdays?Object.fromEntries(Array.from({length:7},(_,i)=>[prefix+i,!p.workdays.includes(i)])):{};
+const baseKey=s=>'novatime360:v1:'+s;
+const regular=(s,f,n='',extra=null)=>adapter(s,f,[baseKey(s)],n,extra);
+const incomeKeys=['novatime360.live.v2','novatime360.live.v1'];
+adapter('live-pay-calculator',(p,d)=>({currency:cur(p),'income-zone':d.zone,'hourly-rate':d.rate}),incomeKeys,'Calendar-income mode starts an estimate from this opening; earlier pay is not reconstructed. Work sessions only start when you press Start.', 'income');
+regular('hourly-pay-calculator',(p,d)=>({'tool-currency':cur(p),period:payPeriod(p),amount:p.amount,hours:d.weekly,weeks:p.paidWeeks}),'Gross pay; review schedule and paid weeks.');
+regular('overtime-calculator',(p,d)=>({'tool-currency':cur(p),rate:gross(p,d),threshold:p.overtimeThreshold,mult:p.overtimeMultiplier}),'Enter actual total hours; overtime rules depend on your agreement.');
+adapter('effective-hourly-rate-calculator',(p,d)=>({currency:cur(p),'monthly-pay':d.monthly,'work-days':monthDays(d),'paid-hours':p.paidHours,'extra-hours':p.extraHours,cost:p.workCosts}),[],'Average monthly workdays are rounded for this tool. Review any example cost or unpaid hours.');
+adapter('payday-countdown',(p,d)=>({'pay-zone':d.zone,'pay-frequency':({monthly:'month',weekly:'week',biweekly:'biweek',last:'last'}[p.payFrequency]),'pay-day':p.payDay,'pay-anchor':p.payAnchor,'pay-rule':p.payRule,...weekend(p,'pay-week-')}),['novatime360.smart.payday.v1'],'Confirm payday and the employer’s non-working-day rule.');
+adapter('paycheck-checker',(p,d)=>({'check-currency':cur(p),'check-rate':d.rate,'check-threshold':p.overtimeThreshold,'check-mult':p.overtimeMultiplier}),['novatime360.smart.paycheck.v1'],'Enter actual hours and pay received; no paycheck has been recorded.');
+regular('work-hours-calculator',(p,d)=>({'tool-currency':cur(p),start:p.start,end:p.end,break:p.breakMinutes,rate:d.rate}),'Scheduled hours only; not a clock-in record.');
+regular('time-card-calculator',(p,d)=>({'tool-currency':cur(p),rate:d.rate,threshold:p.overtimeThreshold,mult:p.overtimeMultiplier}),'Review the sample shifts or enter actual completed shifts; no shift records were created.');
+regular('night-shift-calculator',(p,d)=>({'tool-currency':cur(p),rate:d.rate,...(p.start&&p.end&&mins(p.end)<mins(p.start)?{start:p.start,end:p.end,break:p.breakMinutes,next:true}:{})}),'Confirm night hours and any night premium.');
+regular('timesheet-generator',(p,d)=>({'tool-currency':cur(p),rate:d.rate}),'Enter actual projects and hours; sample rows are not recorded work.');
+adapter('clock-out-calculator',(p,d)=>{let m=p.paidHours===undefined?undefined:Math.round(p.paidHours*60);return {'clock-in':p.start,'paid-hours':m===undefined?undefined:Math.floor(m/60),'paid-minutes':m===undefined?undefined:m%60,'break-minutes':p.breakMinutes}},[],'Scheduled finish estimate, not an actual clock-out.');
+adapter('time-clock-tracker',(p,d)=>({'track-currency':cur(p),'track-rate':d.rate,'track-zone':d.zone}),['novatime360.clock.v1'],'Nothing is recorded until you clock in.');
+adapter('rotating-shift-calendar',(p,d)=>({'shift-currency':cur(p),'day-rate':d.rate,'day-hours':p.paidHours,pattern:p.shiftAnchor?p.shiftPattern:undefined,anchor:p.shiftPattern?p.shiftAnchor:undefined}),['novatime360.shift.v1'],'Confirm your shift pattern, anchor date and night premium.');
+adapter('pto-calculator',(p,d)=>({unit:p.leaveBalance!==undefined||p.leaveAccrual!==undefined?'days':undefined,balance:p.leaveBalance,accrual:p.leaveAccrual,'accrual-period':p.leavePeriod,used:p.leaveBalance!==undefined?0:undefined}),['novatime360.pto.v1'],'Current balance is not employer-verified. Enter future accrual and planned leave; avoid subtracting used leave twice.');
+adapter('smart-leave-planner',(p,d)=>({'leave-budget':p.leaveBalance===undefined?undefined:Math.floor(p.leaveBalance),...weekend(p,'leave-week-'),...(p.shiftPattern&&p.shiftAnchor?{'leave-schedule':'shift','leave-pattern':p.shiftPattern,'leave-anchor':p.shiftAnchor}:{})}),['novatime360.smart.leave.v1'],'Confirm holidays, available leave and planning dates.');
+regular('working-days-calculator',(p,d)=>weekend(p,'day'),'Choose the actual dates and public holidays.');
+adapter('time-zone-converter',(p,d)=>({'global-from':d.zone}),[],'Choose the destination zone and date/time.','zoneconvert');
+adapter('meeting-planner',(p,d)=>({'meeting-anchor':d.zone}),[],'Review participants’ zones and availability.','meeting');
+adapter('deadline-converter',(p,d)=>({'deadline-from':d.zone}),[],'Enter the actual deadline and destination zone.','deadline');
+adapter('world-clock',(p,d)=>({'world-zone':d.zone}),['novatime360.world.v1'],'Your profile time zone is the default city picker. Existing saved cities stay unchanged.');
+for(const slug of ['decimal-hours-converter','time-duration-calculator','time-addition-calculator','date-calculator'])regular(slug,()=>({}),'This calculation needs its own inputs; there is no personal field to fill.');
+adapter('time-price-calculator',(p,d)=>({currency:cur(p),'actual-rate':d.netRate??d.rate,'daily-hours':p.paidHours,'net-month':p.netMonthly,'monthly-expenses':p.livingCosts}),['novatime360.life.price.v1'],'Uses take-home hourly income if supplied, otherwise gross hourly estimate. Review item price, net income and expenses.');
+adapter('job-offer-comparison-calculator',(p,d)=>({currency:cur(p),'a-salary':d.monthly,'a-days':monthDays(d),'a-hours':p.paidHours,'a-commute':p.commuteHours,'a-cost':p.workCosts,'a-leave':p.annualLeave,'a-extra':p.extraHours}),['novatime360.life.job.v1'],'Offer A can use your current pay. Enter Offer B and any actual benefits.');
+adapter('meeting-cost-calculator',(p,d)=>({currency:cur(p),rate:d.rate}),[],'Your hourly pay is an estimate for one person; set the actual participant count and average rate.');
+adapter('time-savings-calculator',(p,d)=>({currency:cur(p),rate:d.rate,weeks:p.paidWeeks}),[],'Enter the actual task times and frequency.');
+const pathSlug=()=>{try{return new URL(document.querySelector('link[rel=canonical]')?.href||location.href).pathname.split('/').filter(Boolean)[0]||''}catch{return ''}};
+function hasSaved(a){return a.keys.some(k=>readRaw(k)!==null)}
+function setField(e,v){if(!e||v===undefined||v===null||e.disabled||e.readOnly)return false;const prev=e.type==='checkbox'?e.checked:e.value;if(e.type==='checkbox'){if(typeof v!=='boolean')return false;e.checked=v;}else{if(typeof v==='number'){if(!Number.isFinite(v))return false;v=String(Math.round(v*1e8)/1e8);}else v=String(v);if(e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))return false;e.value=v;if(e.value!==v||(e.validity&&!e.validity.valid)){e.value=prev;return false;}}return true;}
+function apply(slug,p,initial=false){const a=adapters.get(slug);if(!a||!p||hasSaved(a))return {count:0,saved:!!a&&hasSaved(a)};const d=derive(p),fields=a.fields(p,d),changed=[];
+ for(const [id,value] of Object.entries(fields)){const e=$(id);if(value!==undefined&&setField(e,value))changed.push(e);}
+ if(a.extra==='meeting'){
+  const row=$('meeting-people')?.firstElementChild;
+  if(row){let zone=row.querySelector('input:not([type=time]):not([type=search])'),times=row.querySelectorAll('input[type=time]');if(setField(zone,d.zone))changed.push(zone);if(p.start&&p.end&&mins(p.end)>mins(p.start)){if(setField(times[0],p.start))changed.push(times[0]);if(setField(times[1],p.end))changed.push(times[1]);}}
+ }
+ if(initial&&(a.extra==='zoneconvert'||a.extra==='deadline')){
+  const id=a.extra==='zoneconvert'?'global-datetime':'deadline-datetime';let e=$(id);
+  if(e&&window.NovaGlobalTime?.stamp){let t=Date.now()+(a.extra==='deadline'?86400000:0);if(setField(e,NovaGlobalTime.stamp(t,d.zone).replace(' ','T').slice(0,16)))changed.push(e);}
+ }
+ // On a new personalized page, remove sample transaction values when the profile provides a personal rate or salary.
+ // Missing scenario values must be supplied by the user; never create actual history.
+ if(initial){
+  const clear=(id)=>{const e=$(id);if(e&&!e.disabled&&!e.readOnly&&e.type!=='checkbox'){e.value='';changed.push(e);}};
+  if(slug==='time-price-calculator'&&(d.rate!==undefined||d.netRate!==undefined||p.netMonthly!==undefined||p.livingCosts!==undefined)){
+   clear('item-price');clear('item-name');if(p.netMonthly===undefined)clear('net-month');if(p.livingCosts===undefined)clear('monthly-expenses');if((d.netRate??d.rate??0)<=0)clear('actual-rate');if(p.paidHours===undefined)clear('daily-hours');
+  }
+  if(slug==='paycheck-checker'&&d.rate!==undefined){clear('check-hours');clear('check-actual');if(p.overtimeThreshold===undefined)clear('check-threshold');if(p.overtimeMultiplier===undefined)clear('check-mult');}
+  if(slug==='overtime-calculator'&&d.rate!==undefined){clear('hours');if(p.overtimeThreshold===undefined)clear('threshold');if(p.overtimeMultiplier===undefined)clear('mult');}
+  if(slug==='hourly-pay-calculator'&&p.amount!==undefined){if(d.weekly===undefined)clear('hours');if(p.paidWeeks===undefined)clear('weeks');}
+  if(slug==='effective-hourly-rate-calculator'&&d.monthly!==undefined){if(d.monthDays===undefined)clear('work-days');if(p.paidHours===undefined)clear('paid-hours');if(p.extraHours===undefined)clear('extra-hours');if(p.workCosts===undefined)clear('cost');}
+  if(slug==='job-offer-comparison-calculator'&&d.monthly!==undefined){const aName=$('a-name'),bName=$('b-name');if(aName){aName.value='Current job';changed.push(aName)}if(bName){bName.value='New offer';changed.push(bName)}clear('b-salary');if(d.monthDays===undefined)clear('a-days');if(p.paidHours===undefined)clear('a-hours');if(p.workCosts===undefined)clear('a-cost');if(p.commuteHours===undefined)clear('a-commute');}
+  if(slug==='meeting-cost-calculator'&&d.rate!==undefined){clear('people');clear('minutes');clear('repeat');}
+  if(slug==='time-savings-calculator'&&d.rate!==undefined){clear('before');clear('after');clear('repeat');if(p.paidWeeks===undefined)clear('weeks');}
+  if(slug==='time-card-calculator'&&d.rate!==undefined){for(const e of document.querySelectorAll('#time-rows input')){e.value=e.type==='number'?'0':'';changed.push(e)}}
+  if(slug==='timesheet-generator'&&d.rate!==undefined){for(const e of document.querySelectorAll('#rows input')){e.value=e.type==='number'?'0':'';changed.push(e)}}
+  if(slug==='pto-calculator'&&p.leaveBalance!==undefined&&p.leaveAccrual===undefined)clear('accrual');
+  if(slug==='payday-countdown'&&p.payFrequency){if(p.payFrequency==='monthly'&&p.payDay===undefined)clear('pay-day');if(['weekly','biweekly'].includes(p.payFrequency)&&!p.payAnchor)clear('pay-anchor');}
+  if(slug==='work-hours-calculator'&&(p.start||p.end)){if(!p.start)clear('start');if(!p.end)clear('end');if(p.breakMinutes===undefined)clear('break');}
+  if(slug==='clock-out-calculator'&&(p.start||p.paidHours!==undefined||p.breakMinutes!==undefined)){if(!p.start)clear('clock-in');if(p.paidHours===undefined){clear('paid-hours');clear('paid-minutes')}if(p.breakMinutes===undefined)clear('break-minutes');}
+ }
+ // All assignments happen before events; existing calculators own validation and rendering.
+ if(a.extra==='income'){
+  for(const e of changed)e.dispatchEvent(new Event('change',{bubbles:true}));
+  // For a new, unsaved Income Clock, start an estimated calendar-income timeline from now.
+  // Never synthesize earlier earnings, alter saved history or start a work timer.
+  if(p.period!=='hourly'&&d.monthly!==undefined&&d.monthly>0&&$('income-sources')&&$('apply-sources')){
+   const row=$('income-sources').firstElementChild;const amount=row?.querySelector('input[type=number]');const name=row?.querySelector('input[type=text]');
+   if(amount&&name&&setField(amount,d.monthly)){name.value='Profile income';amount.dispatchEvent(new Event('input',{bubbles:true}));if($('initial-estimate'))$('initial-estimate').value='now';if(!$('apply-sources').disabled){$('apply-sources').click();const mode=$('income-mode');if(setField(mode,'salary'))mode.dispatchEvent(new Event('change',{bubbles:true}));changed.push(amount);}}
+  }
+ }else if(changed.length){
+  // Existing listeners are attached to input/change; no Calculate/Save/Clock In click is synthesized.
+  const e=changed[changed.length-1];e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ return {count:changed.length,saved:false};
+}
+const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
+const button=(label,fn,cls='nova-profile-button')=>{let b=node('button',cls,label);b.type='button';b.addEventListener('click',fn);return b};
+const money=(p,n)=>n===undefined?'—':P.money(n,p.currency);
+let dialog,form,status,preview,first=false;
+const nums=[['amount','Gross pay amount',0,1e9,'any'],['paidHours','Paid hours per workday',.01,24,'any'],['paidWeeks','Paid weeks per year (52 if paid all year)',.01,52,'any'],['breakMinutes','Unpaid break (minutes)',0,1439,1],['netMonthly','Monthly take-home income',0,1e9,'any'],['livingCosts','Monthly living expenses',0,1e9,'any'],['workCosts','Monthly work-related costs',0,1e9,'any'],['extraHours','Extra unpaid hours per day',0,24,'any'],['commuteHours','Daily commute hours',0,24,'any'],['overtimeThreshold','Regular-hours threshold per period',0,168,'any'],['overtimeMultiplier','Overtime pay multiplier',1,10,'any'],['payDay','Monthly payday (1–31)',1,31,1],['leaveBalance','Current available leave (days)',0,366,'any'],['leaveAccrual','Leave earned per period (days)',0,366,'any'],['annualLeave','Annual leave entitlement (days)',0,366,'any']];
+const spec=Object.fromEntries(nums.map(x=>[x[0],x]));
+function field(parent,k,label,type='text',options=null){const l=node('label','nova-profile-field',label);let e=node(options?'select':'input');e.id='nova-profile-'+k;e.name=k;if(options){e.add(new Option('Not specified',''));for(const [value,text] of options)e.add(new Option(text,value));}else{e.type=type;if(type==='number'){let s=spec[k];e.min=s[2];e.max=s[3];e.step=s[4];e.inputMode='decimal';e.placeholder='Optional';}if(type==='text')e.maxLength=180;}l.append(e);parent.append(l);return e;}
+function numField(parent,k){return field(parent,k,spec[k][1],'number')}
+function grid(parent){let g=node('div','nova-profile-grid');parent.append(g);return g}
+function details(parent,title){let d=node('details','nova-profile-details');d.append(node('summary','',title));let g=grid(d);parent.append(d);return g}
+function value(k){return form.elements.namedItem(k)?.value||''}
+function collect(){let p={version:V,currency:value('currency'),zone:value('zone')};for(const k of Object.keys(choices))if(value(k))p[k]=value(k);for(const k of Object.keys(schema))if(value(k)!=='')p[k]=Number(value(k));for(const k of ['start','end','payAnchor','shiftAnchor','shiftPattern'])if(value(k))p[k]=value(k);let workdays=[...form.querySelectorAll('[name=workday]:checked')].map(e=>+e.value);if(workdays.length)p.workdays=workdays;return validate(p)}
+function refreshPreview(){try{let p=collect(),d=derive(p);preview.textContent=d.rate===undefined?'Add pay and a work schedule to estimate hourly income.':`Estimated gross hourly pay: ${money(p,d.rate)}`;status.textContent='';}catch{preview.textContent='Review your optional settings.'}}
+function fill(p){form.reset();let pref=P.get();let defaults={currency:pref.currency,zone:pref.zone||'auto',...(p?{}:{paidWeeks:52})};for(const [k,v] of Object.entries({...defaults,...p})){let e=form.elements.namedItem(k);if(e&&typeof v!=='object'){if(k==='zone'&&e.tagName==='SELECT'&&![...e.options].some(o=>o.value===v))e.add(new Option(v,v));e.value=String(v);}}for(const e of form.querySelectorAll('[name=workday]'))e.checked=!!p?.workdays?.includes(+e.value);refreshPreview();}
+function openProfile(onboard=false){first=onboard;fill(get());dialog.querySelector('[data-skip]').textContent=onboard?'Skip for now':'Close';dialog.querySelector('[data-remove]').hidden=!get();dialog.querySelector('[data-export]').hidden=!get();dialog.showModal();}
+function exportProfile(){let p=get();if(!p)return;const url=URL.createObjectURL(new Blob([JSON.stringify(p,null,2)],{type:'application/json'})),a=node('a');a.href=url;a.download='novatime360-personal-profile.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function makeDialog(){
+ dialog=node('dialog','nova-profile-dialog');dialog.setAttribute('aria-labelledby','nova-profile-title');
+ let head=node('div','nova-profile-head');let title=node('h2','','Make it yours');title.id='nova-profile-title';head.append(title,button('×',()=>{if(first){try{storage.skip()}catch{}}dialog.close()},'nova-profile-close'));dialog.append(head,node('p','nova-profile-muted','Set up once. Use everywhere. All fields beyond currency and time zone are optional.'));
+ form=node('form','nova-profile-form');form.autocomplete='off';let g=grid(form);
+ const currency=field(g,'currency','Preferred currency','text',currencies().map(c=>[c,c]));currency.remove(0);currency.required=true;
+ const zone=field(g,'zone','Time zone','text',[['auto','Use device time zone'],...(window.NovaZones||[localZone()]).map(z=>[z,z.replaceAll('_',' ')])]);zone.remove(0);zone.required=true;
+ field(g,'period','How are you paid?','text',[['monthly','Monthly salary'],['hourly','Hourly pay'],['weekly','Weekly pay'],['annual','Annual salary'],['irregular','Irregular / no fixed income']]);numField(g,'amount');numField(g,'paidHours');numField(g,'paidWeeks');
+ const weekdays=node('fieldset','nova-profile-weekdays');weekdays.append(node('legend','','Usual working days (optional)'));const dayNames=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];for(let i=0;i<7;i++){const l=node('label');const e=node('input');e.type='checkbox';e.name='workday';e.value=String(i);l.append(e,document.createTextNode(dayNames[i]));weekdays.append(l);}form.append(weekdays);
+ preview=node('p','nova-profile-estimate');preview.setAttribute('aria-live','polite');form.append(preview);
+ let w=details(form,'Work schedule & overtime');field(w,'start','Usual start time','time');field(w,'end','Usual finish time','time');for(const k of ['breakMinutes','extraHours','commuteHours','workCosts','overtimeThreshold','overtimeMultiplier'])numField(w,k);field(w,'shiftPattern','Rotating pattern (D N O)','text');field(w,'shiftAnchor','Pattern start date','date');
+ let m=details(form,'Take-home income & expenses');numField(m,'netMonthly');numField(m,'livingCosts');
+ let pay=details(form,'Payday & leave');field(pay,'payFrequency','Payday frequency','text',[['monthly','Monthly'],['weekly','Weekly'],['biweekly','Every two weeks'],['last','Last working day of month']]);numField(pay,'payDay');field(pay,'payAnchor','Known scheduled payday','date');field(pay,'payRule','If payday is a non-working day','text',[['none','No adjustment'],['previous','Previous working day'],['next','Next working day']]);numField(pay,'leaveBalance');numField(pay,'leaveAccrual');field(pay,'leavePeriod','Leave accrual period','text',[['month','Monthly'],['week','Weekly'],['year','Yearly'],['pay','Per pay period']]);numField(pay,'annualLeave');
+ form.append(node('p','nova-profile-muted','Saved on this browser only. No account, no cloud sync. Existing saved tool records take priority; blank fields are not assumed to be zero.'));
+ status=node('p','nova-profile-status');status.setAttribute('role','status');form.append(status);
+ let actions=node('div','nova-profile-actions');let save=node('button','primary','Save & personalize');save.type='submit';let skip=button('Skip for now',()=>{if(first){try{storage.skip()}catch{}}dialog.close()});skip.dataset.skip='';actions.append(save,skip);form.append(actions);
+ let more=node('div','nova-profile-actions');let ex=button('Export profile',exportProfile);ex.dataset.export='';let rm=button('Delete profile',()=>{if(confirm('Delete only your shared profile? Previously saved tool records will not be changed.')){try{storage.remove();dialog.close()}catch{status.textContent='Could not delete profile.'}}});rm.dataset.remove='';const restore=node('input');restore.type='file';restore.accept='.json,application/json';restore.hidden=true;restore.addEventListener('change',async()=>{try{const f=restore.files?.[0];if(!f||f.size>100000)throw Error('Choose a valid profile JSON file.');const p=validate(JSON.parse(await f.text()));fill(p);status.textContent='Review imported values, then save to apply.';}catch(e){status.textContent=e.message}finally{restore.value=''}});more.append(ex,button('Import profile',()=>restore.click()),rm,restore);form.append(more);dialog.append(form);document.body.append(dialog);
+ form.addEventListener('input',refreshPreview);form.addEventListener('change',refreshPreview);form.addEventListener('submit',e=>{e.preventDefault();try{const p=storage.save(collect());dialog.close();const slug=pathSlug();if(adapters.has(slug)){const b=$('nova-profile-tool-note');if(first&&!hasSaved(adapters.get(slug))){const r=apply(slug,p,true);if(b)b.textContent=r.count?'Personal defaults applied · '+adapters.get(slug).note:'Profile saved · '+adapters.get(slug).note;}else if(b)b.textContent='Profile saved. New visits use the new defaults; current records are unchanged.';} }catch(err){status.textContent=err.message||'Unable to save on this device.'}});
+ dialog.addEventListener('cancel',()=>{if(first){try{storage.skip()}catch{}}});
+ return dialog;
+}
+function toolBanner(slug){let a=adapters.get(slug);if(!a)return;let host=document.querySelector('.tool-heading')||document.querySelector('main h1');if(!host)return;const banner=node('div','nova-profile-tool-banner');banner.id='nova-profile-tool-banner';let note=node('p','');note.id='nova-profile-tool-note';let actions=node('div','nova-profile-tool-actions');let applyButton=button('Use profile defaults',()=>{const p=get();if(!p){openProfile();return}if(hasSaved(a)||['live-pay-calculator','time-clock-tracker'].includes(slug)){note.textContent='Edit this tool directly to preserve your current session and history.';return}if(!confirm('Apply your profile to compatible fields in this tool? Current unsaved inputs may change.'))return;const r=apply(slug,p);note.textContent=r.count?`Profile applied · ${a.note} Review other inputs, which may contain examples.`:a.note;});actions.append(applyButton,button('Edit profile',()=>openProfile()));banner.append(note,actions);host.after(banner);
+ function update(initial=false){const p=get();banner.hidden=!p;if(!p)return;const keys=Object.values(a.fields(p,derive(p))).filter(x=>x!==undefined);if(!keys.length&&a.extra===null){banner.hidden=true;return;}if(hasSaved(a)){note.textContent='Your saved tool settings take priority over the shared profile.';applyButton.hidden=true;return;}applyButton.hidden=(!keys.length&&a.extra===null)||['live-pay-calculator','time-clock-tracker'].includes(slug);if(initial){let r=apply(slug,p,true);note.textContent=r.count?`Personal defaults applied · ${a.note} Review any remaining example values.`:a.note;}else note.textContent='Profile available. '+a.note;}
+ update(true);listeners.add(()=>update(false));
+}
+function dashboard(){const host=$('workspace-grid');if(!host)return;const panel=node('section','nova-profile-dashboard');panel.setAttribute('aria-label','Shared personal profile');let top=node('div','nova-profile-dashboard-head');top.append(node('h2','','Your personal profile'),button('Edit profile',()=>openProfile()));let body=node('div','nova-profile-dashboard-body');panel.append(top,body);host.before(panel);let revealed=false;function draw(){body.replaceChildren();const p=get();if(!p){body.append(node('p','nova-profile-muted','Set up your profile to personalize compatible tools.'),button('Set up profile',()=>openProfile()));return;}const d=derive(p);body.append(button(revealed?'Hide private values':'Show private values',()=>{revealed=!revealed;draw()}));let g=grid(body);const items=[['Monthly gross income',money(p,d.monthly)],['Estimated gross hourly pay',money(p,d.rate)],['Paid hours / week',d.weekly===undefined?'—':d.weekly.toFixed(2)+' h'],['Monthly surplus (estimated)',money(p,d.surplus)]];for(let [label,v] of items){let x=node('div','nova-profile-metric');x.append(node('small','',label),node('strong','',revealed?v:'••••'));g.append(x);}body.append(node('p','nova-profile-muted','Profile estimates only. Saved tool and work history below remain separate.'));}draw();listeners.add(()=>{revealed=false;draw()});}
+function init(){if(!P||!document.body||document.querySelector('.nova-profile-dialog'))return;const style=node('link');style.rel='stylesheet';style.href=profileCssURL;document.head.append(style);makeDialog();
+ const pref=document.querySelector('.nova-preferences');if(pref){let actions=node('div','nova-profile-pref-link');actions.append(button('Personal profile',()=>{pref.close();openProfile()}));pref.append(actions);}
+ const slug=pathSlug(),home=!!document.querySelector('.home-hero');
+ if(!adapters.has(slug)&&slug){const fields=[...document.querySelectorAll('[data-nova-profile][id]')];if(fields.length){registerAdapter(slug,{keys:[...(document.body.dataset.novaProfileStorage||'').split(',').map(x=>x.trim()).filter(Boolean)],fields:(p,d)=>Object.fromEntries(fields.map(e=>[e.id,own(d,e.dataset.novaProfile)?d[e.dataset.novaProfile]:p[e.dataset.novaProfile]])),note:'Review any remaining inputs.',extra:null});}}
+ if(slug==='privacy'){const m=document.querySelector('main');if(m&&!$('nova-profile-privacy')){const section=node('section','info');section.id='nova-profile-privacy';section.append(node('h2','','Optional personal profile'),node('p','','If you save a personal profile, your chosen currency, time zone, income, work schedule, leave and optional expense information are stored in this browser. Compatible tools read those values locally to personalize new calculations. Saved tool records take priority. No profile data is sent to our servers by the profile feature, and there is no account or cloud synchronization in this version. You can edit, export, import or delete the profile from Preferences or My Workspace. Profile exports are unencrypted; keep them private. Deleting the profile does not delete values already saved separately by individual tools or downloaded files. Clear browser site data to remove all local copies. Do not use shared browsers for confidential financial information.'));m.append(section);}}
+ toolBanner(slug);dashboard();
+ // First visit on the home page or any tool, never repeat a dismissal. Keep non-tool informational pages uninterrupted.
+ if((home||adapters.has(slug))&&!get()&&readRaw(SETUP)===null){try{localStorage.getItem(KEY);if(sessionStorage.getItem(SETUP)===null)openProfile(true)}catch{}}
+}
+// Window load is intentionally not required: all deferred tool scripts and document-level ready handlers have run at this point.
+if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',()=>setTimeout(init,0),{once:true});else setTimeout(init,0);
 })();
