@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="320" viewBox="0 0 1400 320" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="base" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#f5f0fe"/><stop offset=".46" stop-color="#eee6fb"/><stop offset="1" stop-color="#cbb3f2"/></linearGradient>
+ <radialGradient id="bloom" cx=".79" cy=".1" r=".75"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="#eee2ff" stop-opacity=".5"/><stop offset="1" stop-color="#e2d0fc" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wave1" x1=".2" y1="1" x2=".8" y2="0"><stop stop-color="#e4d4fc" stop-opacity=".1"/><stop offset=".56" stop-color="#c3a1f0" stop-opacity=".8"/><stop offset="1" stop-color="#f5eaff" stop-opacity=".9"/></linearGradient>
+ <linearGradient id="wave2" x1="0" y1=".85" x2="1" y2=".15"><stop stop-color="#d0b7f7" stop-opacity="0"/><stop offset=".62" stop-color="#a57be2" stop-opacity=".69"/><stop offset="1" stop-color="#e0c7ff" stop-opacity=".68"/></linearGradient>
+ <linearGradient id="wave3" x1=".2" y1="1" x2=".85" y2="0"><stop stop-color="#eee4ff" stop-opacity=".2"/><stop offset=".55" stop-color="#d5bdfb" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+ <linearGradient id="edge"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".68" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="#f5f0fe"/><stop offset=".45" stop-color="#f1ebfc" stop-opacity=".95"/><stop offset=".66" stop-color="#f1ebfc" stop-opacity=".15"/><stop offset=".83" stop-color="#f1ebfc" stop-opacity="0"/></linearGradient>
+</defs>
+<rect width="1400" height="320" fill="url(#base)"/><rect width="1400" height="320" fill="url(#bloom)"/>
+<path d="M490 320C735 324 923 216 1110 86C1222 9 1300-25 1400-38V320Z" fill="url(#wave1)"/>
+<path d="M625 320C860 306 1015 189 1185 103C1280 55 1341 43 1400 49V320Z" fill="url(#wave2)"/>
+<path d="M775 320C998 298 1095 216 1203 150C1281 102 1343 83 1400 77L1400 111C1259 135 1198 201 1091 267C1043 297 1004 314 973 320Z" fill="url(#wave3)"/>
+<path d="M490 320C735 324 923 216 1110 86C1222 9 1300-25 1400-38M625 320C860 306 1015 189 1185 103C1280 55 1341 43 1400 49" stroke="url(#edge)" stroke-width="1.2" fill="none"/>
+<rect width="1400" height="320" fill="url(#fade)"/>
+</svg>
