@@ -1,0 +1,16 @@
+/* V1.5.14 — Same artwork geometry and typography across both themes. */
+.about-v1510 .about-hero{background:#f1ebfc url('about-lavender-v1514.png') left center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;min-height:216px;padding:36px 40px;border-color:#e4d9f4;box-shadow:0 4px 18px #36205e06}
+.about-v1510 .about-hero-waves{display:none}
+.about-v1510 .about-hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,4.3vw,54px);font-weight:700;letter-spacing:-.036em;line-height:1.12;color:#20133e;margin:0 0 13px;text-wrap:balance}
+.about-v1510 .about-hero h1 .about-brand-number{color:#6733c5}
+.about-v1510 .about-hero p{font-family:Arial,sans-serif;color:#453950;font-size:16px;line-height:1.65;max-width:100%;font-weight:400;margin:0;width:min(650px,59%)}
+[data-nova-theme=dark] .about-v1510 .about-hero{background:#20115d url('home-purple-v153.png') left center/cover no-repeat;border-color:var(--ab-border);box-shadow:none}
+[data-nova-theme=dark] .about-v1510 .about-hero h1{color:#fff}
+[data-nova-theme=dark] .about-v1510 .about-hero h1 .about-brand-number{color:#e1c2fc}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+.about-v1510 .about-hero h1 .about-brand-number{background:linear-gradient(100deg,#38216c 0%,#6733c5 58%,#8550d7 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+[data-nova-theme=dark] .about-v1510 .about-hero h1 .about-brand-number{background:linear-gradient(100deg,#fff 0%,#f1e1ff 45%,#cfa5f6 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+}
+[data-nova-theme=dark] .about-v1510 .about-hero p{color:#f4edff;text-shadow:0 1px 3px #190b4d99;}
+@media(max-width:700px){.about-v1510 .about-hero{padding:28px 24px;min-height:200px;background-position:left center}.about-v1510 .about-hero h1{font-size:clamp(28px,6.2vw,39px);letter-spacing:-.025em}.about-v1510 .about-hero p{font-size:15px;max-width:100%;width:100%}}
+@media(max-width:400px){.about-v1510 .about-hero{padding:24px 18px}.about-v1510 .about-hero p{font-size:14px}}
