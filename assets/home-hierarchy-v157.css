@@ -1,0 +1,17 @@
+/* V1.5.7 — featured symbols only; retain approved card styling and layout. */
+#home-featured .nova-feature-symbol-v157 .home-feature-icon{
+ background:none!important;border:0!important;box-shadow:none!important;
+}
+#home-featured .nova-feature-symbol-v157 .nova-symbol-v156{
+ display:block;width:28px;height:28px;flex:none;
+}
+#home-featured .nova-feature-symbol-v157[href="live-pay-calculator/index.html"] .home-feature-icon{
+ color:#f1e7ff;--nova-symbol-cut:#39206c;--nova-symbol-soft:#d5c0f7;
+}
+#home-featured .nova-feature-symbol-v157[href="time-price-calculator/index.html"] .home-feature-icon{
+ color:#6733c5;--nova-symbol-cut:var(--surface,#f7f5ff);--nova-symbol-soft:#d5c0f7;
+}
+[data-nova-theme=dark] #home-featured .nova-feature-symbol-v157[href="time-price-calculator/index.html"] .home-feature-icon{
+ color:#c6a7fa;--nova-symbol-cut:var(--surface,#272039);--nova-symbol-soft:#7050a2;
+}
+@media(max-width:640px){#home-featured .nova-feature-symbol-v157 .nova-symbol-v156{width:26px;height:26px}}
