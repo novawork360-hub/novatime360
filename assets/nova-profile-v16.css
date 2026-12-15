@@ -7,3 +7,7 @@
 @media(max-width:350px){.nova-profile-dialog .nova-profile-grid{grid-template-columns:1fr}.nova-profile-dashboard .nova-profile-grid{grid-template-columns:1fr}}
 
 .nova-profile-actions button.primary{border:1px solid #6733c5;border-radius:9px;background:linear-gradient(115deg,#8950dd,#5120a6);color:#fff;font-size:14px;font-weight:700;cursor:pointer;padding:10px 15px;box-shadow:0 3px 9px #3e197d20}.nova-profile-actions button.primary:hover{background:linear-gradient(115deg,#965de5,#5826b0)}
+/* V1.7: unified Profile entry. No colored notice background. */
+.nova-profile-estimate{background:none;border:0;border-radius:0;padding:0;color:var(--muted,#655b76);font-size:13px;font-weight:400}
+.nova-account-panel{margin:12px 0 18px;padding:12px 0;border-top:1px solid var(--border,#d8ccef);border-bottom:1px solid var(--border,#d8ccef);display:grid;gap:8px}
+.nova-account-panel h3{margin:0;font-size:15px}.nova-account-panel p{margin:0;overflow-wrap:anywhere}.nova-account-panel .nova-profile-actions{margin:0}.nova-account-panel .nova-profile-button[disabled]{opacity:.55;cursor:not-allowed}.nova-account-panel .nova-account-status{font-size:13px;color:var(--muted,#655b76);white-space:pre-line}.nova-account-panel .nova-account-email{font-size:13px;font-weight:600;overflow-wrap:anywhere}.nova-account-panel .nova-account-danger{color:#c04b56}.nova-account-panel .nova-account-google{display:inline-flex;gap:8px;align-items:center;justify-content:center}.nova-account-google svg{width:18px;height:18px;flex:none}
