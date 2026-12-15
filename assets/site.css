@@ -158,3 +158,10 @@ html .favorite-toggle[aria-pressed=true]{color:var(--accent)}
 /* V1.5 final visual alignment. */
 .home-v15 .top-inner{max-width:1228px}.nova-hero-art i:nth-child(3){bottom:-92%;opacity:.72}.home-v15 .home-trust{position:relative;z-index:1}.home-v15 .home-search-box input{letter-spacing:.05px}
 .home-v15 #tools .category-jumps button{background:var(--surface)!important;color:var(--ink)!important;border-color:var(--border)!important}.home-v15 #tools .category-jumps button[aria-pressed=true]{background:linear-gradient(135deg,#5732bb,#7545d5)!important;color:#fff!important;border-color:transparent!important}[data-nova-theme=dark] .home-v15 #tools .category-jumps button:not([aria-pressed=true]){background:#252131!important;color:#ded6ee!important;border-color:#514462!important}
+
+/* V1.7.1 preview 2 */
+.nova-tracking-status{position:fixed;right:18px;bottom:18px;z-index:50;background:var(--surface,#fff);color:var(--ink,#251b3b);border:1px solid var(--border);padding:9px 14px;border-radius:10px;box-shadow:0 4px 18px #0002;pointer-events:none;margin:0} .nova-tracking-status[hidden]{display:none!important}
+#income-projected .income-source-overview{grid-template-columns:repeat(3,minmax(0,1fr))}#income-projected .income-source-overview>div{background:#ffffff18;color:#fff;border-color:#ffffff14}#income-projected .hint,#income-projected p{color:#e7defc}#live-extra{white-space:pre-line} .nova-income-history-group{margin:12px 0;padding:10px 0;border-bottom:1px solid var(--border)}.nova-income-history-group p{margin:6px 0;font-size:13px}.nova-income-history-group ul{margin-top:8px;padding-left:20px}.share-group-title{font-size:13px;font-weight:650;margin:10px 0 4px;color:var(--ink)}#income-date-settings{margin:10px 0 16px}
+@media(max-width:460px){#income-projected .income-source-overview>div{padding:8px 4px}#income-projected .income-source-overview strong{font-size:12px}}
+
+#income-date-settings{grid-column:1/-1} .nova-profile-actions [data-skip][hidden]{display:none!important}
